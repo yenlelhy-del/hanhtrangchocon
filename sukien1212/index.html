@@ -248,8 +248,8 @@ footer{background:#13784f;color:#e3f6ec;padding:40px 0;font-size:14.5px}footer .
   <div class="chips" data-group="topics"></div>
   <label class="f" for="q">Câu hỏi muốn gửi chuyên gia <span class="opt">(không bắt buộc)</span></label>
   <textarea id="q" rows="3" maxlength="400" placeholder="Ví dụ: Thu nhập không đều thì nên ưu tiên quỹ nào trước?"></textarea>
-  <label class="f" for="ref">Người giới thiệu <span class="opt">(không bắt buộc)</span></label>
-  <input id="ref" type="text" maxlength="60" placeholder="Tên tư vấn viên hoặc người đã mời ba mẹ">
+  <label class="f" for="ref">Người giới thiệu</label>
+  <input id="ref" type="text" maxlength="60" placeholder="Tên người mời hoặc kênh biết tới" required>
   <label class="ck"><input type="checkbox" id="consent" checked><span>Tôi đồng ý để ban tổ chức liên hệ xác nhận chỗ và gửi tài liệu hội thảo. Thông tin chỉ dùng cho sự kiện và tư vấn liên quan.</span></label>
   <div class="err" id="err" role="alert"></div>
   <button class="btn orange" id="submit" type="submit">Đăng ký giữ chỗ</button>
@@ -285,6 +285,7 @@ document.getElementById("f").addEventListener("submit",function(e){e.preventDefa
  if(!okPhone(d.phone))return err.textContent="Số điện thoại chưa đúng, ba mẹ kiểm tra lại nhé";
  if(!okEmail(d.email))return err.textContent="Email chưa đúng, ba mẹ kiểm tra lại nhé";
  if(!d.grades)return err.textContent="Ba mẹ chọn lớp của con giúp nhé";
+ if(d.ref.length<2)return err.textContent="Ba mẹ điền tên người mời hoặc kênh biết tới chương trình giúp nhé";
  if(!d.consent)return err.textContent="Ba mẹ cần đồng ý để ban tổ chức liên hệ xác nhận chỗ";
  var btn=document.getElementById("submit");btn.disabled=true;btn.textContent="Đang gửi…";
  gas("register",d).then(function(r){if(!r||!r.ok)throw new Error(r&&r.msg||"");done(d,r)}).catch(function(x){btn.disabled=false;btn.textContent="Đăng ký giữ chỗ";err.textContent=(x&&x.message&&x.message!=="offline")?x.message:"Chưa gửi được, ba mẹ thử lại hoặc gọi tư vấn viên nhé"})});
