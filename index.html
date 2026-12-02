@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+<script>window.onerror=function(m,s,l){var a=document.getElementById("app");if(a&&!a.innerHTML)a.innerHTML="<p style=\"color:#b42318;padding:20px\">App gặp lỗi: "+m+". Ba mẹ tải lại trang giúp nhé.</p>"};</script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hành Trang Của Con – Đếm Ngược Đến Giảng Đường | FinPeace</title>
 <meta name="description" content="Ba mẹ trả lời vài câu, app tính ngay con cần chuẩn bị bao nhiêu cho đại học và gợi ý cách đi phù hợp với nhà mình.">
 <meta name="theme-color" content="#1fa971">
@@ -10,34 +11,671 @@
 <meta property="og:title" content="Hành Trang Của Con – xếp hành trang vào đại học trong 5 phút">
 <meta property="og:description" content="Công cụ lập kế hoạch tài chính cho con lớp 6–12, dùng tại hội thảo Đếm Ngược Đến Giảng Đường.">
 <meta property="og:url" content="https://finpeace.cloud/hanhtrangchocon/">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAASFBMVEX+/v4y1IjT9uaG5rqr7c5L2Zcpw3q48dcY0HzF890cz3of0YA7zIko0H1h1J5k36d+5baY68Xg7uYAAAAAAAAAAAAAAAAAAACvBw/5AAAAGHRSTlP/////////////////////////AAAAAAD0ziYIAAAAaklEQVR42u2RSw6DQAxDbefH0EI/9z9ss0CFBRdA4i3GXrxEkQa4uRQa2orOhSlsqOqbzA8c8BJ8QP4XTGzWjOwI6+dFesdBeFRl0my2oIuT9O66CS32gD/TgKD53FsWjq6nF++h+/8uxg/AnAHNaogTVwAAAABJRU5ErkJggg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  html,body{margin:0;height:100%;background:#f4fbf6;color-scheme:light}
-  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
-  .wait{position:fixed;inset:0;z-index:2;background:#f4fbf6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d2b24;text-align:center;padding:24px}
-  .wait b{font-size:20px;color:#1fa971}
-  .wait a{color:#1fa971;font-weight:600}
-  .dot{width:34px;height:34px;border-radius:50%;border:3px solid #dcebe2;border-top-color:#1fa971;animation:s 1s linear infinite}
-  @keyframes s{to{transform:rotate(360deg)}}
+/* VOICE: ấm áp, gọn, tự tin như một chương trình tài chính hiện đại; xưng "ba mẹ", gọi con bằng tên.
+   IDEA: chiếc ba lô ba mẹ xếp dần cho con; mỗi bước là một chặng có số thứ tự lớn mờ như lộ trình đào tạo.
+   PICTURE: ba lô cam nổi khối, quanh là các thẻ số liệu nhỏ lơ lửng; icon nét vẽ tay giữ nguyên.
+   COLOUR/TYPE: nền kem, thẻ trắng đổ bóng mềm, cam làm màu chính, xanh lá cho trạng thái đã có; Space Grotesk cho tiêu đề và số, Inter cho chữ.
+   LAYOUT: một cột thoáng trên điện thoại, tiêu đề canh giữa với nhãn viên thuốc; màn hình phòng và tư vấn viên dạng lưới rộng. */
+:root{color-scheme:light;
+--bg:light-dark(#f4fbf6,#111814);--card:light-dark(#ffffff,#19221d);--ink:light-dark(#1d2b24,#eef4ef);--mute:light-dark(#5b6b62,#a8b8ae);
+--o:light-dark(#1fa971,#4fd39a);--o2:light-dark(#e3f6ec,#183428);--o3:light-dark(#bfe8d2,#245a40);--ac:light-dark(#f08a3e,#ffb27a);--ac2:light-dark(#fff0e2,#3a2817);--ac3:light-dark(#ffd3b0,#6a4220);
+--g:light-dark(#13784f,#6fe0ad);--g2:light-dark(#e3f6ec,#173326);--ok:light-dark(#1fa971,#4fd39a);--sun:light-dark(#ffd66b,#c9a23a);
+--a:var(--ac);--a2:var(--ac2);--line:light-dark(#dcebe2,#2a3a31);
+--sh:0 1px 2px rgb(20 80 50/.05),0 14px 34px rgb(30 110 70/.08)}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;
+ background-image:radial-gradient(55% 38% at 88% 0%,light-dark(#fff0e2,#2a1c10) 0,transparent 70%),radial-gradient(45% 32% at 0% 28%,light-dark(#d9f5e6,#13221a) 0,transparent 70%),radial-gradient(40% 30% at 100% 85%,light-dark(#fff6d6,#1e1c10) 0,transparent 70%);background-attachment:fixed;background-repeat:no-repeat}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,.big,.money,.btn,.brand,.stat .n,.result b,.opt b,.way h3,.num-faded{font-family:"Space Grotesk",Inter,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px);background:light-dark(rgb(255 255 255/.85),rgb(27 35 30/.85));backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;font-size:18px;color:var(--ink)}
+.brand svg{color:var(--o)}
+.brand small{color:var(--ac)!important}
+.by{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--muted,#5d6b62);font-size:12px;white-space:nowrap}
+.by img{height:20px;width:auto;display:block}.by .fp-w{display:none}
+
+
+@media(max-width:520px){.by span{display:none}.by img{height:17px}}
+.brand small{display:block;font:500 12px/1.3 Inter,sans-serif;color:var(--mute)}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--mute);font-size:14px;font-weight:500}
+nav a[aria-current]{background:linear-gradient(135deg,#2bbd80,#13784f);color:#fff;font-weight:600;box-shadow:0 6px 16px rgb(31 94 69/.25)}
+main{max-width:560px;margin:0 auto;padding:28px 18px 80px}
+main.wide{max-width:1120px}
+.eyebrow{display:inline-block;padding:5px 14px;border-radius:999px;background:var(--o2);border:1px solid var(--o3);color:var(--o);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.head{text-align:center;margin:8px 0 22px}
+.head p{color:var(--mute);max-width:46ch;margin:0 auto}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.12;margin:12px 0 12px;text-wrap:balance;font-weight:700;letter-spacing:-.02em}
+h1 em,h2 em{font-style:normal;color:var(--o)}
+h2{font-size:22px;margin:30px 0 12px;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 12px}
+.prog{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.num-faded{font-size:44px;font-weight:700;line-height:1;color:var(--line)}
+.segs{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.segs i{height:6px;border-radius:9px;background:var(--line)}.segs i.on{background:var(--o)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0;box-shadow:var(--sh)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;transition:all .2s}
+.chip:hover{border-color:var(--o3)}
+.chip[aria-pressed=true]{border-color:var(--o);background:var(--o2);color:var(--o);font-weight:600}
+.chip:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.opt:focus-visible{outline:3px solid var(--o3);outline-offset:2px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{text-align:left;padding:16px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;min-height:100px;box-shadow:var(--sh);transition:transform .2s,border-color .2s;display:flex;gap:12px;align-items:flex-start}
+.opt:hover{transform:translateY(-2px)}
+.opt b{display:block;font-size:16px;font-weight:600}.opt span{font-size:13px;color:var(--mute)}.opt .tx{flex:1}
+.opt[aria-pressed=true]{border-color:var(--o);box-shadow:0 0 0 3px var(--o2),var(--sh)}
+label.f{display:block;font-weight:600;margin:20px 0 8px}
+input[type=text],input[type=tel],input[type=email],textarea,select{width:100%;min-height:50px;padding:12px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);font-size:16px}
+input[type=range]{width:100%;accent-color:var(--o);height:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:12px 26px;border-radius:999px;border:0;background:linear-gradient(135deg,#2bbd80,#13784f);color:#fff;font-weight:600;cursor:pointer;font-size:17px;box-shadow:0 10px 24px rgb(31 94 69/.28);transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--o);border:1.5px solid var(--o);box-shadow:none}
+.btn.soft{background:var(--ac2);color:var(--ink);box-shadow:none;border:1px solid var(--ac3)}
+.btn[disabled]{opacity:.4;cursor:not-allowed;box-shadow:none}
+.nav-btns{display:flex;gap:12px;margin-top:28px}.nav-btns .btn{flex:1;padding:12px 14px;white-space:nowrap}
+.big{font-size:clamp(44px,13vw,68px);font-weight:700;line-height:1;color:var(--o);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.money{font-weight:700;color:var(--ink);white-space:nowrap}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}.row span:first-child{color:var(--mute)}
+.bar{height:12px;border-radius:99px;background:var(--o2);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2bbd80,#13784f);border-radius:99px;transition:width .6s}
+.shield{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.shield:last-child{border:0}.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.ok{background:var(--ok)}.todo{background:var(--o)}.unk{background:var(--line)}
+.pill{display:inline-flex;gap:6px;align-items:center;padding:3px 12px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;border:1px solid}
+.pill.ok{background:var(--g2);color:var(--ok);border-color:light-dark(#bfe8d2,#2c5a3c)}.pill.todo{background:var(--ac2);color:light-dark(#b5600f,#ffc489);border-color:var(--ac3)}.pill.unk{background:transparent;color:var(--mute);border-color:var(--line)}
+.tip{background:var(--ac2);border:1px solid var(--ac3);border-left:4px solid var(--ac);border-radius:16px;padding:14px 16px;margin:10px 0;font-size:15px;box-shadow:var(--sh)}
+.tip b{color:light-dark(#b5600f,#ffc489)}
+.note{font-size:13px;color:var(--mute)}
+.mix{display:grid;gap:12px}
+.way{border:1px solid var(--line);border-radius:20px;padding:16px;background:var(--card);box-shadow:var(--sh)}
+.way h3{margin:0;font-size:16px;font-weight:600;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.way p{font-size:13.5px;color:var(--mute);margin:6px 0}
+.leaf{letter-spacing:2px;color:var(--ac);font-size:12px;white-space:nowrap}
+ .btn-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.btn-row .btn{flex:1 1 140px;padding:12px 14px;white-space:nowrap}
+.emrow{display:flex;gap:8px}.emrow input{flex:1;width:auto;min-height:50px;padding:12px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);font-size:16px}.emrow .btn{min-height:50px;padding:10px 18px;font-size:15px;white-space:nowrap;box-shadow:none}
+ .vs{background:var(--ac2);border:1px solid var(--ac3);border-radius:14px;padding:12px 14px;margin:10px 0;font-size:13.5px}.vs>b{display:block;margin-bottom:4px}
+.vsr{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
+.cmpr{padding:12px 0;border-top:1px solid var(--line)}
+.cmpr .cn{display:flex;align-items:center;gap:10px}.cmpr .cn>div{flex:1}.cmpr .cn b{display:block;font-size:15px}.cmpr .ic{width:34px;height:34px}.cmpr .leaf{font-size:10px}
+.cv{font-size:20px}
+.mb{position:relative;display:block;height:8px;border-radius:9px;background:var(--line);margin:8px 0 6px}.mb i{display:block;height:100%;background:var(--o);border-radius:9px}.mb s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ac);border-radius:2px}
+.cms{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--mute);flex-wrap:wrap}.cms b{color:var(--ink);font-weight:600}
+ .fit{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:14px;padding:10px 12px;margin:10px 0;font-size:13.5px}.fit .ic{width:30px;height:30px}.fit .pill{margin-top:6px;white-space:normal}
+.pcs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 4px}
+.pch{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}.pch.pg{color:var(--ok)}.pch.pa{color:var(--ac)}
+.pci{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.4;margin:6px 0}.pc{width:18px;height:18px;flex:none;margin-top:1px}
+@media(max-width:420px){.pcs{grid-template-columns:1fr}}
+ .goal{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.big2{font:700 24px/1.15 "Space Grotesk",sans-serif;color:var(--o)}.big2.s{font-size:18px;color:var(--ink)}
+.wres{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;margin:12px 0 10px}
+.split{display:flex;height:10px;border-radius:99px;background:var(--line);overflow:hidden}.split i{background:var(--o)}.split u{background:var(--ac)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--mute);margin-top:6px}.legend i,.legend u{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;background:var(--o)}.legend u{background:var(--ac)}
+.way.open{border-color:var(--o);box-shadow:0 0 0 3px var(--o2),var(--sh)}.way.sel{border-color:var(--o)}
+.tryp{border-top:1px dashed var(--line);margin-top:14px;padding-top:4px}
+.lnk{border:0;background:none;color:var(--o);font-weight:600;text-decoration:underline;cursor:pointer;padding:0;min-height:32px}
+.tip.ok{background:var(--g2);border-color:light-dark(#bfe8d2,#2c5a3c);border-left-color:var(--ok)}.tip.ok b{color:var(--ok)}
+.chosen{display:flex;gap:12px;align-items:center;background:var(--o);color:var(--bg);border-radius:20px;padding:14px 16px;margin:16px 0}.chosen b{display:block;font:700 17px/1.3 "Space Grotesk",sans-serif}.chosen span{font-size:13px;opacity:.9}.chosen .note{color:inherit;opacity:.75}.chosen .ic{--blob:rgb(255 255 255/.18)}
+.result{position:sticky;bottom:14px;z-index:2;background:var(--o);color:var(--bg);border-radius:22px;padding:16px 20px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;box-shadow:0 16px 40px rgb(0 0 0/.22);margin-top:16px}
+.result b{font-size:26px;white-space:nowrap}.result span{font-size:13px;opacity:.8}
+.hero{position:relative;display:grid;place-items:center;margin:4px 0 0;min-height:250px}
+.hero>svg{width:min(210px,56vw);height:auto}
+.float{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 12px;box-shadow:var(--sh);font-size:12.5px;color:var(--mute);text-align:center;animation:bob 5s ease-in-out infinite}
+.float b{display:block;font:700 20px/1.1 "Space Grotesk",sans-serif;color:var(--o)}
+.float .ic{width:30px;height:30px;display:block;margin:0 auto 2px}
+.f1{left:0;top:30px}.f2{right:0;top:12px;animation-delay:-1.6s}.f3{right:4px;bottom:20px;animation-delay:-3.2s}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--sh)}
+.stat .n{font-size:clamp(38px,5vw,56px);font-weight:700;color:var(--o);line-height:1.05;margin-top:8px;letter-spacing:-.02em}
+.stat.warn .n{color:var(--ac)}
+.hrow{display:grid;grid-template-columns:11em 1fr 3em;gap:12px;align-items:center;margin:12px 0;font-size:15px}
+.hrow .bar{height:16px}.hrow em{font-style:normal;text-align:right;font-weight:700;font-family:"Space Grotesk",sans-serif}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mute);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+td.num{text-align:right;white-space:nowrap;font-family:"Space Grotesk",sans-serif;font-weight:600}
+.tag{display:inline-block;white-space:nowrap;padding:3px 12px;border-radius:99px;font-size:12px;font-weight:600;border:1px solid}
+.t-n{background:var(--ac);color:#fff;border-color:var(--ac)}.t-a{background:light-dark(#fff6e0,#3a3017);color:light-dark(#8a6a10,#f0d27a);border-color:light-dark(#f2dfa8,#5a4a20)}.t-t{background:var(--g2);color:var(--ok);border-color:light-dark(#bfe8d2,#2c5a3c)}
+.banner{background:var(--ac2);border:1px solid var(--ac3);border-radius:14px;padding:10px 14px;font-size:13px;margin-bottom:16px}
+.ic{width:48px;height:48px;flex:none;overflow:visible}
+.ic .bl{fill:var(--blob,var(--ac2));transform-origin:center;transform-box:fill-box}
+.ic .ln{fill:none;stroke:var(--g);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s cubic-bezier(.6,.1,.3,1) forwards}
+.ic .ln.ac{stroke:var(--ac)}.ic .fl{fill:var(--ac);stroke:none}
+.ic .ln:nth-of-type(2){animation-delay:.12s}.ic .ln:nth-of-type(3){animation-delay:.24s}.ic .ln:nth-of-type(4){animation-delay:.36s}.ic .ln:nth-of-type(5){animation-delay:.48s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes wob{0%,100%{transform:rotate(0)}30%{transform:rotate(-6deg)}60%{transform:rotate(5deg)}}
+@keyframes drop{0%{transform:translateY(-14px);opacity:0}60%{opacity:1}100%{transform:translateY(0);opacity:1}}
+@keyframes grow{from{transform:scale(.2)}to{transform:scale(1)}}
+@keyframes flick{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.7)}}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+.ic .mv{transform-origin:center;transform-box:fill-box}
+.ic .drop{animation:drop 1.2s .6s ease-out both}.ic .grow{animation:grow .9s .5s cubic-bezier(.3,1.6,.5,1) both}.ic .flick{animation:flick .5s infinite;transform-origin:top}
+[aria-pressed=true] .ic,.opt:hover .ic,.way:hover .ic{animation:wob .6s ease}
+[aria-pressed=true] .ic{--blob:var(--o2)}
+.hero>svg{animation:bob 4s ease-in-out infinite}
+.spark{fill:var(--ac);animation:twinkle 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.way h3 .ic{width:40px;height:40px}.wayhd{display:flex;gap:10px;align-items:center}
+.shield .ic{width:34px;height:34px}
+.card-h{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.center{text-align:center}
+@media(max-width:600px){.grid3{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.hrow{grid-template-columns:7.5em 1fr 2.8em}nav a{padding:7px 11px;font-size:13px}
+.float{font-size:11.5px;padding:6px 10px}.float b{font-size:17px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.06em}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.ic .ln{stroke-dashoffset:0}}
+
+/* Kế hoạch mang về */
+.plan{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--sh);overflow:hidden;margin:14px 0}
+.plan-top{position:relative;padding:20px 20px 18px;background:linear-gradient(135deg,#1fa971 0%,#13784f 100%);color:#fff}
+.plan-top:after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgb(255 255 255/.07)}
+.plan-top .ey{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.75;font-weight:600}
+.plan-top h3{margin:4px 0 10px;font:700 24px/1.2 "Space Grotesk",sans-serif;color:#fff}
+.plan-tags{display:flex;flex-wrap:wrap;gap:6px}.plan-tags span{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;background:rgb(255 255 255/.14);border:1px solid rgb(255 255 255/.18)}
+.plan-tags span.hot{background:var(--ac);border-color:transparent;color:#2a1605}
+.plan-body{padding:18px 20px 20px}
+.plan-prog{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--mute)}.plan-prog b{font:700 15px "Space Grotesk",sans-serif;color:var(--ink)}
+.plan-bar{height:10px;border-radius:99px;background:var(--ac2);margin:8px 0 14px;overflow:hidden}.plan-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ok),var(--o))}
+.plan-num{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.plan-num div{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.plan-num span{display:block;font-size:11.5px;color:var(--mute)}.plan-num b{font:700 18px/1.3 "Space Grotesk",sans-serif}
+.plan-num .gap{background:var(--ac2);border-color:var(--ac3)}.plan-num .gap b{color:var(--ac)}
+.plan-rows{margin:16px 0 4px;border-top:1px dashed var(--line)}
+.plan-row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.plan-row .ic{flex:none;width:40px;height:40px}.plan-row .t{flex:1}.plan-row .t span{display:block;font-size:12px;color:var(--mute)}.plan-row .t b{font-weight:600;font-size:15px;line-height:1.35}
+.pill{flex:none;font-style:normal;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.pill.ok{background:var(--g2);color:var(--ok)}.pill.todo{background:var(--ac2);color:var(--ac)}
+.plan-h{display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px}.plan-h b{font:700 17px "Space Grotesk",sans-serif}.plan-h span{font-size:12.5px;color:var(--mute)}
+.todo-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.todo-list li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:var(--bg);border:1px solid var(--line);transition:.2s}
+.todo-list button.ck{flex:none;width:24px;height:24px;margin-top:1px;border-radius:8px;border:2px solid var(--o);background:transparent;display:grid;place-items:center;cursor:pointer;padding:0;color:#fff}
+.todo-list li.done{background:var(--g2);border-color:transparent}.todo-list li.done button.ck{background:var(--ok);border-color:var(--ok)}
+.todo-list li.done .tx{text-decoration:line-through;color:var(--mute)}
+.todo-list .tx{flex:1;font-size:14.5px;line-height:1.45}.todo-list .due{display:inline-block;margin-top:5px;font-size:11.5px;font-weight:600;color:var(--ac);background:var(--ac2);padding:2px 8px;border-radius:99px}
+.todo-list li.done .due{color:var(--mute);background:transparent;padding-left:0}
+@media(max-width:420px){.plan-num{grid-template-columns:1fr 1fr}.plan-num .gap{grid-column:span 2}}
+
+.tower{display:flex;flex-direction:column;align-items:center;gap:5px;margin:10px auto 6px;max-width:440px;position:relative}
+.tw{text-align:center;padding:12px 8px 11px;color:#fff;line-height:1.25}.tw b{display:block;font:700 14px "Space Grotesk",sans-serif}.tw span{font-size:12px;opacity:.9}
+.tw.t3{width:52%;clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);background:light-dark(#fff1c7,#3a3218);color:light-dark(#8a6512,#f0d98a);padding-top:18px}
+.tw.t2{width:76%;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);background:#1fa971}
+.tw.t1{width:100%;clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);background:#13784f}.tw.t1.warn{background:#e8792b}
+.tw-score{margin-top:6px;font-size:13px;color:var(--mute)}.tw-score b{font:700 20px "Space Grotesk",sans-serif;color:var(--ink)}
+.tier{border-left:4px solid var(--o)}.tier.t1c{border-left-color:#13784f}.tier.t2c{border-left-color:#1fa971}.tier.t3c{border-left-color:#ffd66b}
+.tier-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}.tier-h b{font:700 17px "Space Grotesk",sans-serif}.tier-h span{font-size:12px;color:var(--mute)}
+.t1row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px dashed var(--line);flex-wrap:wrap}.t1row .ic{width:34px;height:34px;flex:none}.t1row>b{flex:1;font-weight:600;font-size:15px;min-width:140px}
+.t1row .chips{margin:0}
+.gchips{display:flex;flex-wrap:wrap;gap:8px}.gchip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;border:1.5px dashed var(--line);background:transparent;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.gchip[aria-pressed=true]{border-style:solid;border-color:#1fa971;background:var(--g2);color:var(--g)}
+.gchip.dim{opacity:.55}.gchip.dim[aria-pressed=true]{opacity:.9;border-color:#ffd66b;background:light-dark(#fff6d6,#2e2914);color:light-dark(#8a6512,#f0d98a)}
+.edu{background:var(--g2);border-radius:16px;padding:12px 14px;margin-bottom:12px}.edu .lab{font-size:12px;color:var(--mute)}
+
+.tw{position:relative;opacity:.45;transition:opacity .4s,background .4s}.tw.lit,.tw.t3{opacity:1}
+.tw .crk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.tw .crk path{fill:none;stroke:rgb(255 255 255/.6);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.tw.t3 .crk path{stroke:light-dark(#d9b24a,#f0d98a)}
+.tower.weak .tw.t2{filter:saturate(.75)}.tw-warn{color:var(--ac);font-weight:600}
+.t1h{display:flex;align-items:center;gap:10px}.t1h b{flex:1;font-weight:600;font-size:15px}
+.ib{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--mute);font:700 13px/1 "Space Grotesk",sans-serif;cursor:pointer;padding:0}
+.ib[aria-expanded=true]{background:var(--o);border-color:var(--o);color:#fff}
+.info{margin:8px 0 2px;padding:10px 12px;border-radius:14px;background:var(--o2);font-size:13px;line-height:1.5}.info p{margin:0}.info p+p{margin-top:6px}.info b{color:var(--g)}
+.amt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:8px;font-size:13px;color:var(--mute)}.amt input{max-width:150px;padding:8px 10px;font-size:15px}.amt em{font-style:normal}.amt .l{flex-basis:100%}.amt .l em{opacity:.8}
+
+.todo-list li.grp{background:none;border:0;padding:10px 2px 0;font:700 13px "Space Grotesk",sans-serif;letter-spacing:.02em;color:var(--g)}
+.todo-list li.grp.g-t1{color:#e8792b}.todo-list li.grp.g-next{color:var(--mute)}
+.todo-list li.it-t1{border-left:4px solid #ffb27a}.todo-list li.it-edu{border-left:4px solid #1fa971}
+
+.deco{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}.deco svg{width:100%;height:100%}
+main,#app{position:relative;z-index:1}header{z-index:6}.toast{z-index:9}
+
+.ctc{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:480px){.ctc{grid-template-columns:1fr}}
+.bys{display:flex;align-items:center;gap:12px;flex:none}.bysep{width:1px;height:22px;background:var(--line,#dcebe2)}.mnl{display:block;line-height:0}.mnl img{height:23px;width:auto;display:block}.bys .by img{height:18px!important}@media(max-width:520px){.bys{flex-direction:column;align-items:flex-end;gap:4px}.bysep{display:none}.mnl img{height:17px}.bys .by img{height:14px!important}}
+.bhx{margin-top:14px;padding:14px 16px;border-radius:18px;background:var(--o2,#e3f6ec)}.bhx .big2{margin:2px 0}.bhx .big2 small{font-size:15px;font-weight:600;margin-left:4px;color:var(--mute,#5d6b62)}.bhok{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.bhok span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13.5px;font-weight:600;color:var(--g)}
+.rsm{position:fixed;inset:0;z-index:20;background:rgb(20 40 30/.35);display:grid;place-items:center;padding:20px}.rsb{background:var(--card,#fff);border-radius:22px;padding:22px;max-width:380px;width:100%;box-shadow:0 20px 50px rgb(0 0 0/.2)}.rsb b{font:700 20px "Space Grotesk",sans-serif}.rsb p{color:var(--mute,#5d6b62);margin:8px 0 4px;font-size:15px}
 </style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<div class="wait" id="wait">
-  <div class="dot"></div>
-  <b>Hành Trang Của Con</b>
-  <span style="font-size:12px;color:#5d6b62">cùng FinPeace</span>
-  <span>Đang mở app…</span>
-  <span style="font-size:13px;color:#5d6b62">Chờ lâu quá? <a id="direct" href="#">Mở trực tiếp tại đây</a></span>
-</div>
-<iframe id="app" title="Hành Trang Của Con" allow="clipboard-write; fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<div class="deco" aria-hidden="true"><svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice">
+<circle cx="1080" cy="120" r="150" fill="var(--ac2)"/><circle cx="90" cy="760" r="170" fill="var(--o2)"/><circle cx="1130" cy="760" r="90" fill="light-dark(#fff6d6,#1e1c10)"/>
+<path d="M40 210 C 220 120, 360 300, 560 190 S 900 90, 1160 260" fill="none" stroke="var(--o3)" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"/>
+<path d="M80 520 C 260 440, 420 620, 640 540" fill="none" stroke="var(--ac3)" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"/>
+<g fill="var(--sun)"><path d="M980 380l7 17 17 7-17 7-7 17-7-17-17-7 17-7z"/><path d="M180 360l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/></g>
+<g fill="var(--o3)"><path d="M1040 600l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><circle cx="300" cy="120" r="6"/><circle cx="860" cy="820" r="7"/></g>
+<g fill="none" stroke="var(--ac3)" stroke-width="3" stroke-linecap="round"><path d="M620 70c10-14 28-14 38 0"/><path d="M640 92c4-6 12-6 16 0"/></g>
+</svg></div>
+<header>
+  <div class="brand" id="brandHome" role="button" tabindex="0" title="Làm lại từ đầu" style="cursor:pointer"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="11" width="26" height="25" rx="8" fill="currentColor"/><path d="M14 11v-3a6 6 0 0 1 12 0v3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="12" y="22" width="16" height="9" rx="3" fill="#ffb27a"/></svg>
+  <div>Hành Trang Của Con<small>Đếm Ngược Đến Giảng Đường</small></div></div>
+  <div class="bys"><a class="by" href="https://finpeace.vn/" target="_blank" rel="noopener" aria-label="FinPeace"><span>Đồng hành cùng</span><img class="fp-g" src="data:image/png;base64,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" alt="FinPeace" width="136" height="22"><img class="fp-w" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARAAAAAsCAMAAACaGxdFAAAASFBMVEX///8AAAD///////////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABthMjNAAAAGHRSTlP9AAXOK7NNiXMAAAAAAAAAAAAAAAAAAABRUlA4AAAFB0lEQVR42u2a7dasKgiAE0S9/ys+ln0AQlbvmWl+bPfa6101KvKECug0nZQSINwtENLcNEWrQ6QSlzq/W6avApkLJfhlIt8HUu0kBYB/QHjJv0vkHSAzkX9A/tz1TwBhZdZWPPEXd4FMURDpOjZZO7K7Nvd6k5X+ZNicA9wEQkffckiOFmAJG1W81Jt84ot/yUWUHIWF1EYQW4EIbVgQU62YtkcbSKlt4/y/mCaymF7tJ9dSEtgKL6+XOkuVbjCCFWydLb+A/SFXkaVEIVLYgzGMwjUIeNCb5STaHyu8JtkCUt9mRKQI2K0idSRw9DObToFOCVWJ0vwKDWubmxbSXg90cH2R/DX0JWQPCIRIcg40f8uxkDb8AnrOzFixm6rKdavjUJWo2pf6Ok1VyIbXo3qrzDqRZRNpz+qjrQuk6d2vk6aFVI3ac2T9zUPosK5FuG6WmlVYDwSMQR2fau8touMt/glIcnYOB8hqIjkKII4G0nWrbS1osQMiJrhQlm1pvsg2h58Cscsyyywg9R81U5f40tiZdXhMqIGIwXqbvAttI/L/AsnhFpAQL7huZ3pyIGeq1iUP4Nw+1onqL6qPgBxfvQNiTBm+UbhfFcLIo2lABvWaS1VFng9f/G5uuzeB5FuLqvr02H3VILfXEyAjutuKfy6yThKxzvICF4BQdcpIryI3tl2BsnfdkvnhicgCouYC5ZJRe8aqsyYyS2z++tgR1UDyOq1Uj75jlpVjVmS71hvpmUByc2yeKPVAUG60czXtGQt1cBPJd2H6A5CyxkdBmGEJl113TmcPEoJ6q8wItsAj6zUkysnfRlbUIg1SwU0kf/sYCB7bIn+dw+XgLsrdaStJ6pCk2W9BtyCCcovZtxQxMpTTikXyvG16DCQxxynxMV8EAtygRegp532Rbs7hrCkgZORaqt2wWFVSdETmx0CABVRwH0jiVo+RF/QU5dkIuRzIvSg66QHemRTJxv8UCIpQA+8CKXq19AYRHEXrisSB8G+CYGaBAC64DRM+BiLc2rtAit4W/EGYRqnMEoXPS8EzEJjuFeTlg0Bo2QEvAplcIPhpILdc9+dAluxOeAAEvw7kXj7kBpDd7GjP/4Xw+1PmYxZSVLJ87Zo7iEhGQVKLqgDiL6q8mlAJxiLzNyzk8AtYzl/sgSenPGSf5QjnRwKZIIy3XbpwLvM5INYZiXC5wDtJke4G+xWU1+z5jF6GGB2R8FULMU74jrh2n+jCyIXrXgKYiUCUA6XDU82u6x7ZFOYiXwQCZvSRppPgLu0BWdTBXTKqqYhPudS7SBEGvQZE9r3Hp1FliJT/VtYVOfUZMxUYLNVQh//URetBhY9vAonCWYNO0RKgS4JirsmrjEaCSIRlOelsA3YTkGKfNEkvAulyP5QJdQ5/mAVlKcRRNAldPnIWqbOWbwKBOFbhPJkuUmun9dYE7SBjHcObQAY60Hb2O84yY9uccHz74vxMI6tjiG8DOR3e7nSMDGk/lzkjsu3r3qnXsfG8C8QnQjwBZRIp/cldxOF9pRMitHyCV4EoJ8A7/zeJ5GCc7TrKpjA4Od9zNG8DCfbxv77BYFQq1nUIlWdn6ZfTuxXbeTh8IpbBm0DkvRvvjou+RbKkmIz4Fvq7H5T66zfdwQ6rNOW9JAtIOn6f+e8PRdQT7+P8N8LRMAYYXFSLZXVBvLvfS6XVH6P1thIXCvx2kOoNwLqf5Yn8D7AfLzmbtXBcAAAAAElFTkSuQmCC" alt="" width="136" height="22"></a><span class="bysep" aria-hidden="true"></span><a class="mnl" href="https://www.manulife.com.vn/" target="_blank" rel="noopener" aria-label="Manulife"><img src="data:image/png;base64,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" alt="Manulife" width="104" height="19"></a></div>
+</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></svg>
+<main id="app"><p>Đang mở Hành Trang Của Con…</p></main>
+<div class="toast" id="toast" role="status"></div>
 <script>
-  // Link web app Google Apps Script (lead ghi vào Google Sheet, gửi PDF qua email)
-  var APP = "https://script.google.com/macros/s/AKfycbw_b_c8JkRl7hDA-RGYmXHwtmknx8XZBYpLxpm-o7t0FJQ4H5Z2odtbgqLaUW-PZqpVAA/exec";
-  var f = document.getElementById("app"), w = document.getElementById("wait");
-  document.getElementById("direct").href = APP;
-  f.addEventListener("load", function () { w.style.display = "none"; });
-  f.src = APP;
+{
+const SY=(()=>{const d=new Date();return d.getMonth()>=8?d.getFullYear():d.getFullYear()-1})();
+const NOWM=(()=>{const d=new Date();return d.getFullYear()*12+d.getMonth()})();
+const G_VN=0.08,G_AB=0.04,LIVE_VN=60,BASE=2026;
+/* Học phí TB/năm (triệu, giá 2026) và số năm học: lấy từ tab "Chi phí tham khảo" */
+const ROUTES={
+ cong:{ic:"school",t:"Công lập",d:"Trường đại học công lập trong nước",vn:1,m:{kt:["Kinh tế, tài chính",33,4],cntt:["CNTT, kỹ thuật",61,4],y:["Y khoa, dược",57,6],nn:["Ngoại ngữ, xã hội",45,4],khac:["Ngành khác",26,4]}},
+ clc:{ic:"globe",t:"Chất lượng cao, quốc tế trong nước",d:"Chương trình tiên tiến, liên kết tại trường công",vn:1,m:{all:["Nhiều ngành",102,4]}},
+ tu:{ic:"cap",t:"Tư thục",d:"Đại học tư thục trong nước",vn:1,m:{all:["Nhiều ngành",131,4],y:["Y, răng hàm mặt",178,6]}},
+ du:{ic:"plane",t:"Du học",d:"Học đại học ở nước ngoài",vn:0,m:{my_xh:["Mỹ · Xã hội, nhân văn",1174,4],my_kd:["Mỹ · Kinh doanh",1434,4],my_kt:["Mỹ · Kỹ thuật, công nghệ",1564,4],uc:["Úc",1275,3],ca:["Canada",1041,4],uk:["Anh",1406,3],nz:["New Zealand",876,3],ie:["Ireland",1238,4]}}};
+const SAVED=[0,50,100,200,300,500,700,1000,1500,2000,3000];
+const WAYS=[
+ {k:"tk",ic:"piggy",s:"Tiết kiệm",t:"Tiết kiệm ngân hàng",r:[.04,.05,.065],v:1,
+  p:"Gửi góp đều mỗi tháng vào tài khoản tiết kiệm có kỳ hạn.",
+  fit:"Hợp với mọi lứa tuổi, nhất là khi con học lớp 10–12 (15–17 tuổi, còn dưới 3 năm tới đại học).",
+  pro:["Giữ nguyên tiền gốc","Rút được khi cần","Bắt đầu được với số tiền nhỏ"],
+  con:["Lãi có thể thấp hơn mức tăng học phí","Không có bảo vệ nếu người trụ cột gặp rủi ro","Dễ bị rút ra dùng việc khác"],
+  risk:"Lãi suất thay đổi theo từng thời kỳ."},
+ {k:"ccq",ic:"sprout",s:"Chứng chỉ quỹ",t:"Tích sản chứng chỉ quỹ",r:[.03,.08,.11],v:3,
+  p:"Góp đều mỗi tháng vào quỹ đầu tư do công ty quản lý quỹ điều hành.",
+  fit:"Hợp khi con học lớp 6–9 (11–14 tuổi, còn từ 3 năm trở lên tới đại học).",
+  pro:["Tiềm năng sinh lời cao hơn tiết kiệm","Góp đều số tiền nhỏ mỗi tháng","Có chuyên gia quản lý, rủi ro được chia nhỏ"],
+  con:["Giá trị lên xuống, không cam kết lợi nhuận","Cần từ 3 năm để giảm rủi ro","Không có bảo vệ nếu người trụ cột gặp rủi ro"],
+  risk:"Nên tìm hiểu thêm với đơn vị được cấp phép."},
+ {k:"cp",ic:"rocket",s:"Cổ phiếu",t:"Tích sản cổ phiếu tăng trưởng",r:[-.05,.15,.22],v:5,
+  p:"Ba mẹ tự chọn và mua đều cổ phiếu lẻ của một số doanh nghiệp tăng trưởng.",
+  fit:"Chỉ hợp khi con học lớp 6–7 (11–12 tuổi, còn từ 5 năm tới đại học) và ba mẹ đã có kinh nghiệm đầu tư.",
+  pro:["Tiềm năng sinh lời cao nhất trong các cách","Mỗi tháng cần góp ít nhất cho cùng mục tiêu","Ba mẹ tự chọn doanh nghiệp, mua bán linh hoạt"],
+  con:["Rủi ro dồn vào vài mã: một mã giảm mạnh là ảnh hưởng cả quỹ của con","Có năm lỗ; có thể lỗ đúng lúc cần tiền đóng học","Cần kiến thức, thời gian theo dõi, dễ mua bán theo cảm xúc","Không có bảo vệ nếu người trụ cột gặp rủi ro"],
+  risk:"Mức 15%/năm chỉ để minh họa, nhiều năm cổ phiếu lẻ có thể giảm sâu. Nên tìm hiểu với công ty chứng khoán được cấp phép."},
+ {k:"bh",ic:"umbrella",s:"Bảo hiểm",t:"Bảo hiểm giáo dục, bảo vệ trụ cột",r:[.03,.04,.05],v:1,prot:1,
+  p:"Đóng phí đều để tích lũy cho con, kèm quyền lợi bảo vệ người trụ cột.",
+  fit:"Hợp nhất khi bắt đầu sớm, lúc con học lớp 6–9 (11–14 tuổi). Con lớp 10–12 vẫn nên có để bảo vệ người trụ cột.",
+  pro:["Giữ kế hoạch học nếu người trụ cột gặp rủi ro","Tạo kỷ luật đóng đều mỗi kỳ","Vừa tích lũy vừa bảo vệ"],
+  con:["Đồng hành dài hạn: chọn mức phí vừa sức để duy trì đều","Tăng trưởng vừa phải, đổi lại luôn có lớp bảo vệ đi kèm","Phần cam kết và phần minh họa được tư vấn viên giải thích rõ trước khi tham gia"],
+  risk:"Quyền lợi tùy điều khoản từng sản phẩm; tư vấn viên giải thích kỹ trong buổi 1-1."}];
+const SHIELDS=[["yte","Bảo hiểm y tế cho cả nhà","shieldplus"],["sk","Bảo hiểm sức khỏe","heart"],["tc","Bảo hiểm nhân thọ","umbrella"],["ht","Quỹ hưu trí","piggy"]];
+const G2=[["nha","Mua nhà","home"],["con2","Học cho con thứ 2","school"],["xe","Đổi xe","map"],["dl","Du lịch gia đình","plane"]];
+const G3=[["tdtc","Tự do tài chính","sprout"],["dt","Đầu tư tăng trưởng","rocket"],["ds","Di sản cho con","heart"]];
+const efOk=()=>S.ef==="6to12"||S.ef==="gt12";
+const t1Items=()=>[["ef","Quỹ dự phòng khẩn cấp 6–12 tháng","jar",S.ef?(efOk()?"c":"k"):"u"],...SHIELDS.map(([k,l,ic])=>[k,l,ic,S.sh[k]||"u"])];
+const t1Done=()=>t1Items().filter(x=>x[3]==="c").length;
+const vung=()=>{const t=target();return Math.round(t1Done()/5*60+(t?Math.min(1,(S.saved||0)/t):0)*40)};
+const T1INFO={
+ ef:{lab:"Số tiền quỹ hiện có",d:"Quỹ dự phòng khẩn cấp: khoản tiền rút được ngay (tiết kiệm linh hoạt, tiền mặt), chỉ dùng khi mất thu nhập, ốm đau hay sửa chữa khẩn cấp.",q:"Nên có 6–12 tháng chi tiêu cơ bản của cả nhà (ăn ở, điện nước, học phí, trả nợ hằng tháng); nghiêng về 12 tháng nếu thu nhập không đều hoặc chỉ một người kiếm tiền. Không dùng quỹ này để đầu tư."},
+ yte:{lab:"Phí đóng mỗi năm cho cả nhà",d:"Thẻ bảo hiểm y tế của nhà nước cho từng thành viên, chi trả một phần chi phí khám chữa bệnh đúng tuyến.",q:"Mỗi thành viên đều có thẻ còn hạn. Mức đóng theo quy định nhà nước, khoảng hơn 1 triệu/người/năm khi mua theo hộ gia đình và giảm dần từ người thứ hai."},
+ sk:{lab:"Hạn mức chi trả mỗi năm",d:"Bảo hiểm sức khỏe thương mại, chi trả nội trú, ngoại trú, bệnh hiểm nghèo phần mà BHYT không đủ.",q:"Tham khảo: hạn mức nội trú tối thiểu 100–300 triệu/người/năm tùy bệnh viện nhà mình hay dùng; với bệnh hiểm nghèo, số tiền bảo hiểm khoảng 1–2 năm thu nhập."},
+ tc:{lab:"Số tiền bảo hiểm",d:"Bảo vệ thu nhập của người trụ cột: nếu không may xảy ra rủi ro, gia đình nhận một khoản để duy trì cuộc sống và việc học của con.",q:"Tham khảo: số tiền bảo hiểm khoảng 10 lần thu nhập năm của người trụ cột, cộng dư nợ vay và phần quỹ học còn thiếu của con. Phí nên nằm trong khoảng 10–15% thu nhập."},
+ ht:{lab:"Đã tích lũy",d:"Khoản tích lũy dài hạn dành riêng cho tuổi nghỉ hưu của ba mẹ, ngoài lương hưu bảo hiểm xã hội.",q:"Tham khảo: dành 10–15% thu nhập mỗi tháng; mục tiêu khi nghỉ hưu khoảng 20–25 lần chi tiêu một năm. Thiếu quỹ này, ba mẹ dễ phải rút quỹ học của con hoặc phụ thuộc vào con sau này."},
+ edu:{d:"Khoản tích lũy riêng cho học phí và sinh hoạt khi con vào đại học.",q:"Mục tiêu tính theo con đường đã chọn ở bước 1, đã cộng trượt giá học phí khoảng 8%/năm trong nước, 4%/năm du học (theo bảng chi phí tham khảo)."}};
+const amtOf=k=>((S.amt||{})[k]||"").trim();
+const amtStr=k=>{const v=amtOf(k);return v?(isNaN(+v.replace(",","."))?v:fmt(+v.replace(",",".")) ):""};
+const g2Sel=()=>G2.filter(([k])=>(S.g2||{})[k]);const g3Sel=()=>G3.filter(([k])=>(S.g3||{})[k]);
+function tower(pdf){const d=t1Done(),ans=t1Items().filter(x=>x[3]!=="u").length,ok=d===5,t=target(),ep=t?Math.min(100,Math.round((S.saved||0)/t*100)):0,n2=g2Sel().length,lit2=(S.saved||0)>0||n2>0;
+ const crk=ok?"":`<svg class="crk" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M14 0 L19 12 L15 21 L20 31 L17 40 M86 0 L81 11 L85 20 L80 32"/></svg>`;
+ return`<div class="tower ${ok?"":"weak"}" aria-label="Tháp tài sản"><div class="tw t3">${crk}<b>Tầng 3 · Tăng trưởng</b><span>${g3Sel().length?"Quan tâm: "+g3Sel().length+" mục":"Ngoài phạm vi hôm nay"}</span></div>
+ <div class="tw t2 ${lit2?"lit":""}">${crk}<b>Tầng 2 · Tích lũy mục tiêu</b><span>Quỹ Giáo dục ${ep}% · còn cần ${fmt(gap())}${n2?" · +"+n2+" mục tiêu":""}</span></div>
+ <div class="tw t1 ${ans?"lit":""} ${ok?"ok":"warn"}"><b>Tầng 1 · Móng bảo vệ</b><span>${ok?"Đủ 5/5 lá chắn":d+"/5 lá chắn · thiếu "+(5-d)}</span></div>
+ <div class="tw-score"><b>${vung()}%</b> tháp vững${ok?"":` · <span class="tw-warn">Xây móng trước rồi mới tăng tốc tầng trên</span>`}</div></div>`}
+const DAYS=["Thứ Bảy 12/12","Chủ Nhật 13/12","Thứ Hai 14/12","Thứ Ba 15/12","Thứ Tư 16/12","Thứ Năm 17/12"];
+const SESS=["Sáng 9:00–11:30","Chiều 14:00–17:00","Tối 19:00–21:00"];
+const slotStr=()=>S.day==="khac"?(S.other.trim()?"Khác: "+S.other.trim():""):(S.day&&S.sess?S.day+" · "+S.sess:"");
+const okPhone=p=>/^(\+?84|0)\d{9,10}$/.test((p||"").replace(/[\s.\-()]/g,""));
+const okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.trim());
+const def={step:0,done:{},g2:{},g3:{},amt:{},tip:null,child:"",grade:null,parent:"",consent:true,route:null,major:null,far:true,saved:0,ef:null,sh:{},income:"",loan:"",cfg:{},open:null,choice:null,q:"",slot:"",mode:"",phone:"",asked:false,booked:false,day:"",sess:"",other:"",email:"",emailReq:false};
+let S;try{S=Object.assign({},def,JSON.parse(localStorage.getItem("htcc")||"{}"))}catch(e){S=Object.assign({},def)}
+const save=()=>{try{localStorage.setItem("htcc",JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const name=()=>S.child.trim()?"bé "+S.child.trim():"con";
+const fmt=t=>{if(t==null||isNaN(t))return"–";if(Math.abs(t)>=1000)return(Math.round(t/100)/10).toLocaleString("vi-VN")+" tỷ";if(Math.abs(t)>=100)return Math.round(t/10)*10+" triệu";return(Math.round(t*10)/10).toLocaleString("vi-VN")+" triệu"};
+const entry=()=>S.grade?SY+1+(12-S.grade):null;
+const months=()=>S.grade?Math.max(0,(entry()*12+8)-NOWM):0;
+function target(){if(!S.route||!S.major)return null;const R=ROUTES[S.route],m=R.m[S.major];if(!m)return null;
+ const g=R.vn?G_VN:G_AB,course=m[1]*m[2]+(R.vn&&S.far?LIVE_VN*m[2]:0);return course*Math.pow(1+g,entry()-BASE)}
+const gap=()=>Math.max(0,(target()||0)-S.saved);
+const need=r=>{const n=months(),G=gap(),i=r/12;return n<=0?G:(i!==0?G*i/(Math.pow(1+i,n)-1):G/n)};
+const fv=(m,r)=>{const n=months(),i=r/12;return n<=0?0:(i!==0?m*(Math.pow(1+i,n)-1)/i:m*n)};
+const plain=()=>{const n=months();return n>0?gap()/n:gap()};
+const W=k=>WAYS.find(w=>w.k===k);
+const rnd=x=>x>=50?Math.ceil(x):Math.ceil(x*2)/2;
+const cfgOf=k=>{const w=W(k),c=S.cfg&&S.cfg[k];if(k==="bh"){const inc=(c&&c.inc)||30;return{m:(c&&c.m)||rnd(inc*.075),r:w.r[1],inc}}return c?c:{m:rnd(need(w.r[1])),r:w.r[1]}};
+const bhPct=c=>Math.round(c.m/(c.inc||30)*100);
+const wayLine=(ch,cc)=>ch.k==="bh"?"đóng phí "+fmt(cc.m)+"/tháng (khoảng "+bhPct(cc)+"% thu nhập), vừa bảo vệ người trụ cột vừa tích lũy cho con":"góp "+fmt(cc.m)+"/tháng · dự kiến "+fmt(fv(cc.m,cc.r))+" (sinh lời minh họa "+pctStr(cc.r)+"/năm)";
+function bhBox(){return`<div class="bhx" id="bhbox"><span class="note">Mức phí gợi ý mỗi tháng</span><div class="big2">5–10%<small>thu nhập gia đình</small></div>
+<div class="bhok"><span>✓ Bảo vệ người trụ cột</span><span>✓ Chăm sóc y tế</span><span>✓ Tích lũy giáo dục</span></div><p class="note" style="margin:8px 0 0">Bảo hiểm không so theo mức sinh lời với các kênh khác. Đóng phí vừa sức giúp gia đình đạt cả hai mục tiêu bảo vệ và tích lũy; phần Quỹ Giáo dục còn thiếu có thể kết hợp thêm một kênh tích lũy hoặc đầu tư khác.</p></div>`}
+function bhRes(){const c=cfgOf("bh"),p=bhPct(c),ok=p>=5&&p<=10;return`<div class="card" style="margin:14px 0 0;padding:16px;box-shadow:none;background:var(--bg)"><div class="row"><span>Phí mỗi tháng</span><span class="money">${fmt(c.m)}</span></div><div class="row"><span>Tương đương</span><span class="money" style="color:${ok?"var(--ok)":"var(--ac)"}">${p}% thu nhập</span></div><div class="row"><span>Phí mỗi năm</span><span class="money">${fmt(c.m*12)}</span></div>
+<div class="tip${ok?" ok":""}" style="margin-top:10px">${ok?"<b>Vừa sức.</b> Mức phí trong khoảng 5–10% thu nhập giúp duy trì đều lâu dài.":p<5?"<b>Hơi thấp.</b> Có thể tăng lên 5–10% thu nhập để vừa đủ bảo vệ vừa có phần tích lũy cho con.":"<b>Hơi cao.</b> Nên giữ trong khoảng 5–10% thu nhập để đóng đều được nhiều năm."}</div></div>`}
+function bhTry(w){const c=cfgOf("bh"),mx=Math.max(5,Math.ceil(c.inc*.2*2)/2);return`<div class="tryp">
+<label class="f">Thu nhập gia đình mỗi tháng <b id="iv-bh" class="money">${fmt(c.inc)}</b></label>
+<input type="range" min="10" max="200" step="1" value="${c.inc}" data-try="bh" data-f="inc" aria-label="Thu nhập gia đình mỗi tháng">
+<label class="f">Mức phí mỗi tháng <b id="mv-bh" class="money">${fmt(c.m)}</b></label>
+<input type="range" id="bhm" min="0.5" max="${mx}" step="0.5" value="${Math.min(c.m,mx)}" data-try="bh" data-f="m" aria-label="Mức phí mỗi tháng">
+<div class="note" style="display:flex;justify-content:space-between"><span>Gợi ý 5% · ${fmt(c.inc*.05)}</span><span>10% · ${fmt(c.inc*.1)}</span></div>
+<div id="res-bh" aria-live="polite">${bhRes()}</div><p class="note" style="margin-top:8px">${w.risk}</p>
+<div class="nav-btns" style="margin-top:12px"><button class="btn ghost" data-act="close">Thu gọn</button><button class="btn" data-act="choose" data-v="bh">${S.choice==="bh"?"Đã chọn ✓":"Chọn cách này"}</button></div></div>`}
+const mMax=k=>{const v=Math.max(10,need(W(k).r[0])*1.6);return v>=50?Math.ceil(v/10)*10:Math.ceil(v)};
+const pctStr=r=>(Math.round(r*1000)/10).toLocaleString("vi-VN")+"%";
+const toast=m=>{const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2200)};
+
+/* ---------- Kết nối dữ liệu (nếu được bật) ---------- */
+let db=null,uid=null;
+const leadId=()=>{if(!S.lid){S.lid="L"+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,6).toUpperCase();save()}return S.lid};
+(async()=>{try{if(!window.claude)return;db=await claude.use("db");const u=await claude.use("user");if(u)uid=await u.id()}catch(e){db=null}})();
+async function push(){if(!S.consent||(!GAS&&(!db||!uid)))return;const t=target(),R=ROUTES[S.route],ch=S.choice&&W(S.choice),cc=S.choice?cfgOf(S.choice):null;
+ const body={parent:S.parent.trim().slice(0,60),child:S.child.trim().slice(0,40),grade:S.grade,route:S.route,routeName:R?R.t:"",major:R&&R.m[S.major]?R.m[S.major][0]:"",
+  target:Math.round(t||0),saved:S.saved,gap:Math.round(gap()),ef:S.ef||"",sh:S.sh,g2:g2Sel().map(([k,t])=>t+(amtOf("g_"+k)?" ("+amtOf("g_"+k)+" tr)":"")).join(", "),t1miss:t1Items().filter(x=>x[3]!=="c").map(x=>x[1]).join(", "),amt:S.amt||{},g3:g3Sel().map(x=>x[1]).join(", "),vung:vung(),way:ch?ch.s:"",wayKey:S.choice||"",monthly:cc?cc.m:0,q:S.q.slice(0,500),slot:slotStr(),mode:S.mode,email:S.email.trim().slice(0,80),emailReq:S.emailReq,phone:S.phone.slice(0,20),at:new Date().toISOString()};
+ if(GAS){try{body.id=leadId();await gas("saveLead",body)}catch(e){}return}
+ try{const ref=db.doc("leads/"+uid);await ref.set(body)}catch(e){}}
+
+
+/* ---------- Bộ icon nét vẽ tay ---------- */
+const BLOB="M12 36c-2-14 10-24 24-22s18 12 16 24-12 18-24 16S14 48 12 36z";
+const IC={
+ school:`<path class="ln" pathLength="1" d="M8 29 32 13l24 16"/><path class="ln" pathLength="1" d="M14 27v24h36V27"/><path class="ln ac" pathLength="1" d="M27 51V39c0-3 2-5 5-5s5 2 5 5v12"/><path class="ln ac" pathLength="1" d="M32 13V5l9 3-9 3"/>`,
+ globe:`<circle class="ln" pathLength="1" cx="32" cy="27" r="15"/><path class="ln" pathLength="1" d="M17 27h30M32 12c-7 7-7 23 0 30M32 12c7 7 7 23 0 30"/><path class="ln ac" pathLength="1" d="M15 52c6-4 11-4 17 0 6-4 11-4 17 0"/>`,
+ cap:`<path class="ln" pathLength="1" d="M7 26 32 15l25 11-25 11z"/><path class="ln" pathLength="1" d="M18 31v10c8 7 20 7 28 0V31"/><path class="ln ac" pathLength="1" d="M53 28v13"/><circle class="fl mv grow" cx="53" cy="44" r="3"/>`,
+ plane:`<path class="ln" pathLength="1" d="M9 33 55 15 43 49 33 38z"/><path class="ln" pathLength="1" d="M33 38 55 15M33 38l-2 10 6-6"/><path class="ln ac" pathLength="1" d="M6 50c5 0 9-3 11-7M4 42c3 0 5-1 7-3"/>`,
+ piggy:`<path class="ln" pathLength="1" d="M13 36c0-10 9-16 20-16 10 0 18 6 18 14 0 6-3 10-8 12v6h-6v-4H27v4h-6v-6c-5-2-8-6-8-10z"/><path class="ln" pathLength="1" d="M51 31h5v7h-5M27 22c2-2 6-2 9 0"/><circle class="fl" cx="42" cy="32" r="1.8"/><g class="mv drop"><circle class="ln ac" pathLength="1" cx="31" cy="11" r="5"/></g>`,
+ sprout:`<path class="ln" pathLength="1" d="M19 40h26l-4 14H23z"/><path class="ln" pathLength="1" d="M32 40V25"/><g class="mv grow"><path class="ln ac" pathLength="1" d="M32 30c-9 0-13-6-13-13 9 0 13 6 13 13zM32 26c0-8 6-13 13-13 0 8-6 13-13 13z"/></g>`,
+ rocket:`<path class="ln" pathLength="1" d="M32 7c8 6 12 16 10 29H22C20 23 24 13 32 7z"/><circle class="ln" pathLength="1" cx="32" cy="22" r="4"/><path class="ln" pathLength="1" d="M22 34l-7 9 9-2M42 34l7 9-9-2"/><g class="mv flick"><path class="ln ac" pathLength="1" d="M27 40c0 7 5 13 5 13s5-6 5-13"/></g>`,
+ umbrella:`<path class="ln" pathLength="1" d="M8 32C8 19 19 11 32 11s24 8 24 21c-4-3-8-3-12 0-3-3-8-3-12 0-3-3-8-3-12 0-4-3-8-3-12 0z"/><path class="ln" pathLength="1" d="M32 32v15c0 5-7 5-7 0"/><path class="ln ac" pathLength="1" d="M46 44c-2-3-6-1-5 2 1 2 5 5 5 5s4-3 5-5c1-3-3-5-5-2z"/>`,
+ shieldplus:`<path class="ln" pathLength="1" d="M32 8l18 7v13c0 13-8 22-18 27-10-5-18-14-18-27V15z"/><path class="ln ac" pathLength="1" d="M32 22v14M25 29h14"/>`,
+ heart:`<path class="ln" pathLength="1" d="M32 52S10 39 10 24c0-7 5-12 11-12 5 0 9 3 11 7 2-4 6-7 11-7 6 0 11 5 11 12 0 15-22 28-22 28z"/><path class="ln ac" pathLength="1" d="M15 30h8l4-6 5 12 4-7h12"/>`,
+ home:`<path class="ln" pathLength="1" d="M8 30 32 11l24 19"/><path class="ln" pathLength="1" d="M15 26v25h34V26"/><circle class="ln ac" pathLength="1" cx="27" cy="34" r="3"/><circle class="ln ac" pathLength="1" cx="38" cy="33" r="3.5"/><path class="ln ac" pathLength="1" d="M22 49c0-5 2-9 5-9s5 4 5 9M33 49c0-6 2-10 5-10s6 4 6 10"/>`,
+ jar:`<path class="ln" pathLength="1" d="M20 19h24v6c4 2 6 6 6 10v13c0 4-3 6-6 6H20c-3 0-6-2-6-6V35c0-4 2-8 6-10z"/><path class="ln" pathLength="1" d="M18 12h28v7H18z"/><g class="mv drop"><path class="ln ac" pathLength="1" d="M24 44h16M26 38h12"/></g>`,
+ chat:`<path class="ln" pathLength="1" d="M9 15c0-4 3-6 6-6h34c3 0 6 2 6 6v21c0 4-3 6-6 6H29L18 52V42h-3c-3 0-6-2-6-6z"/><path class="ln ac" pathLength="1" d="M28 20c0-3 2-5 5-5s5 2 5 5-5 4-5 8"/><circle class="fl" cx="33" cy="34" r="2"/>`,
+ cal:`<path class="ln" pathLength="1" d="M11 16h42v37H11z"/><path class="ln" pathLength="1" d="M11 26h42M22 10v10M42 10v10"/><path class="ln ac" pathLength="1" d="M23 39l6 6 13-12"/>`,
+ map:`<path class="ln" pathLength="1" d="M8 16l15-6 18 6 15-6v38l-15 6-18-6-15 6z"/><path class="ln" pathLength="1" d="M23 10v38M41 16v38"/><path class="ln ac" pathLength="1" d="M14 38c5-1 6-8 11-8s7 8 12 6 6-12 12-12"/>`
+};
+const icon=(k,cls="")=>`<svg class="ic ${cls}" viewBox="0 0 64 64" aria-hidden="true"><path class="bl" d="${BLOB}" transform="translate(4 2)"/><g filter="url(#rough)">${IC[k]||""}</g></svg>`;
+const sparks=()=>[[18,30,0],[140,24,.8],[150,96,1.6],[10,104,1.2]].map(([x,y,d])=>`<path class="spark" style="animation-delay:${d}s" d="M${x} ${y-7}l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="var(--a)"/>`).join("");
+
+/* ---------- Hình minh họa ---------- */
+function bag(pct){const h=Math.round(46*Math.min(1,Math.max(0,pct)));return`<svg viewBox="0 0 160 170" role="img" aria-label="Ba lô đã đầy ${Math.round(pct*100)}%">${sparks()}<g filter="url(#rough)">
+<ellipse cx="80" cy="160" rx="56" ry="7" fill="var(--line)"/>
+<defs><linearGradient id="bgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2bbd80"/><stop offset="1" stop-color="#1a5440"/></linearGradient></defs>
+<path d="M58 40v-12a22 22 0 0 1 44 0v12" fill="none" stroke="#13784f" stroke-width="8" stroke-linecap="round"/>
+<rect x="28" y="38" width="104" height="118" rx="28" fill="url(#bgG)"/>
+<rect x="34" y="44" width="34" height="100" rx="18" fill="#fff" opacity=".12"/>
+<clipPath id="pk"><rect x="44" y="92" width="72" height="50" rx="14"/></clipPath>
+<rect x="44" y="92" width="72" height="50" rx="14" fill="var(--bg)" opacity=".9"/>
+<rect x="44" y="${142-h}" width="72" height="${h}" fill="#f08a3e" clip-path="url(#pk)"/>
+<rect x="44" y="92" width="72" height="50" rx="14" fill="none" stroke="var(--bg)" stroke-width="3"/>
+<rect x="70" y="84" width="20" height="14" rx="5" fill="#f08a3e" stroke="var(--bg)" stroke-width="3"/>
+<circle cx="56" cy="62" r="5" fill="#f08a3e"/><path d="M40 70c10 4 22 4 30 0" fill="none" stroke="var(--bg)" stroke-width="2.5" stroke-linecap="round" opacity=".5"/></g></svg>`}
+function road(step){return step===0?"":`<div class="prog" aria-label="Bước ${step} trên 5"><span class="num-faded">0${step}</span><div class="segs">${[0,1,2,3,4].map(i=>`<i class="${i<step?"on":""}"></i>`).join("")}</div><span class="note">${step}/5</span></div>`}
+const age=()=>S.grade?S.grade+5:null;
+function fitOf(w){const y=months()/12;if(w.k==="tk")return y<3?["Rất hợp với bé lúc này","ok"]:["Hợp, nhưng lãi có thể thấp","unk"];
+ if(w.k==="ccq")return y>=3?["Hợp với tuổi của bé","ok"]:["Bé còn dưới 3 năm, cân nhắc","todo"];
+ if(w.k==="cp")return y>=5?["Hợp nếu ba mẹ có kinh nghiệm đầu tư","unk"]:y>=3?["Cân nhắc, nên kết hợp cách an toàn hơn","todo"]:["Không nên dùng cho mục tiêu sắp đến","todo"];
+ return y>=3?["Hợp với tuổi của bé","ok"]:["Chủ yếu để bảo vệ người trụ cột","unk"]}
+const CHK=`<svg class="pc" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="var(--g2)"/><path d="M6 10.5l2.6 2.6L14 7.6" fill="none" stroke="var(--ok)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const WRN=`<svg class="pc" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="var(--ac2)"/><path d="M10 5.5v5.5" stroke="var(--ac)" stroke-width="2.2" stroke-linecap="round"/><circle cx="10" cy="14.3" r="1.3" fill="var(--ac)"/></svg>`;
+function cpVs(){const a=need(W("ccq").r[1]),b=need(W("cp").r[1]),m=Math.round(b*2)/2,lo=fv(b,W("cp").r[0]),n=months();
+ return`<div class="vs"><b>So với chứng chỉ quỹ</b><div class="vsr"><span>Mỗi tháng góp ít hơn</span><span class="money" style="color:var(--ok)">${fmt(a-b)}</span></div>
+<div class="vsr"><span>Nhưng nếu thị trường kém (${pctStr(W("cp").r[0])}/năm), góp ${fmt(b)}/tháng chỉ còn</span><span class="money" style="color:var(--ac)">${fmt(lo)}</span></div>
+<div class="vsr"><span>so với số tiền ba mẹ đã bỏ vào</span><span class="money">${fmt(b*n)}</span></div>
+<p class="note" style="margin:6px 0 0">Chứng chỉ quỹ chia nhỏ rủi ro qua hàng chục mã do chuyên gia quản lý; cổ phiếu lẻ dồn rủi ro vào vài mã ba mẹ tự chọn.</p></div>`}
+function compare(){const G=gap(),base=Math.round(need(W("tk").r[1])*10)/10;const WS=WAYS.filter(w=>w.k!=="bh"),vals=WS.map(w=>fv(base,w.r[1])),mx=Math.max(G,...vals);return`<div class="card cmp"><b class="pch" style="color:var(--mute)">So nhanh ${WS.length} cách tích lũy</b>
+<p class="note" style="margin:2px 0 6px">Cùng góp <b>${fmt(base)}/tháng</b> trong ${months()} tháng, khi ${esc(name())} nhập học ba mẹ có:</p>
+${WS.map((w,ix)=>{const v=vals[ix],nd=need(w.r[1]);return`<div class="cmpr"><div class="cn">${icon(w.ic)}<div><b>${w.s}</b><span class="leaf">${"●".repeat(w.v)}${"○".repeat(5-w.v)}</span></div><span class="money cv">${fmt(v)}</span></div>
+<div class="mb"><i style="width:${v/mx*100}%"></i><s style="left:${G/mx*100}%"></s></div>
+<div class="cms"><span>Sinh lời minh họa <b>${pctStr(w.r[1])}/năm</b></span><span>Để đủ mục tiêu cần <b>${fmt(nd)}/tháng</b></span></div></div>`}).join("")}
+<p class="note" style="margin:8px 0 0">Vạch dọc là mục tiêu ${fmt(G)}. Sinh lời càng cao thì về đích càng nhanh, nhưng mức dao động (●) càng lớn và có thể lỗ.</p>
+<div class="tip" style="margin-top:10px"><b>Bảo hiểm giáo dục</b> không so theo sinh lời: phí gợi ý 5–10% thu nhập, vừa bảo vệ người trụ cột vừa tích lũy cho con.</div></div>`}
+function wayCard(w){const nd=need(w.r[1]),n=months(),tot=nd*n,G=gap(),gain=Math.max(0,G-tot),op=S.open===w.k,sel=S.choice===w.k;
+ const warn=n<36&&w.v>=3?`<div class="tip"><b>Lưu ý:</b> con còn dưới 3 năm, nếu thị trường giảm đúng lúc cần tiền có thể chưa kịp hồi phục.</div>`:"";
+ return`<div class="way${op?" open":""}${sel?" sel":""}" id="way-${w.k}">
+<h3><span class="wayhd">${icon(w.ic)}${w.t}</span><span class="leaf" title="Mức dao động">${"●".repeat(w.v)}${"○".repeat(5-w.v)}</span></h3>
+<p>${w.p}</p>
+<div class="fit">${icon("cal")}<div><span>${w.fit}</span><br><span class="pill ${fitOf(w)[1]}">${esc(name()[0].toUpperCase()+name().slice(1))} ${age()} tuổi · còn ${(Math.round(months()/12*10)/10).toLocaleString("vi-VN")} năm: ${fitOf(w)[0]}</span></div></div>
+<div class="pcs"><div><b class="pch pg">Điểm mạnh</b>${w.pro.map(x=>`<div class="pci">${CHK}<span>${x}</span></div>`).join("")}</div><div><b class="pch pa">Cần lưu ý</b>${w.con.map(x=>`<div class="pci">${WRN}<span>${x}</span></div>`).join("")}</div></div>
+${w.k==="cp"?cpVs():""}${w.k==="bh"?bhBox():`<div class="wres"><div><span class="note">Mỗi tháng cần khoảng</span><div class="big2">${fmt(nd)}</div></div><div style="text-align:right"><span class="note">Sinh lời minh họa</span><div class="big2 s">${pctStr(w.r[1])}/năm</div></div></div>
+<div class="split" aria-hidden="true"><i style="width:${G?Math.min(100,tot/G*100):0}%"></i><u style="width:${G?Math.min(100,gain/G*100):0}%"></u></div>
+<div class="legend"><span><i></i>Ba mẹ góp ${fmt(tot)}</span><span><u></u>Phần tăng thêm ${fmt(gain)}</span></div>`}
+${op?tryPanel(w):`<button class="btn ghost" data-act="open" data-v="${w.k}" style="width:100%;margin-top:14px">Thử &amp; tùy chỉnh</button>`}
+${op?"":warn}</div>`}
+function tryPanel(w){if(w.k==="bh")return bhTry(w);const c=cfgOf(w.k),mx=mMax(w.k),st=mx>=50?1:.5;return`<div class="tryp">
+<label class="f">Mỗi tháng ba mẹ góp <b id="mv-${w.k}" class="money">${fmt(c.m)}</b></label>
+<input type="range" min="${st}" max="${mx}" step="${st}" value="${Math.min(c.m,mx)}" data-try="${w.k}" data-f="m" aria-label="Số tiền góp mỗi tháng">
+<label class="f">Mức sinh lời giả định <b id="rv-${w.k}" class="money">${pctStr(c.r)}/năm</b></label>
+<input type="range" min="${w.r[0]*1000}" max="${w.r[2]*1000}" step="5" value="${c.r*1000}" data-try="${w.k}" data-f="r" aria-label="Mức sinh lời giả định">
+<div class="note" style="display:flex;justify-content:space-between"><span>Thận trọng ${pctStr(w.r[0])}</span><span>Thuận lợi ${pctStr(w.r[2])}</span></div>
+<div id="res-${w.k}" aria-live="polite">${tryRes(w)}</div>
+<p class="note" style="margin-top:8px">${w.risk}</p>
+<div class="nav-btns" style="margin-top:12px"><button class="btn ghost" data-act="close">Thu gọn</button><button class="btn" data-act="choose" data-v="${w.k}">${S.choice===w.k?"Đã chọn ✓":"Chọn cách này"}</button></div></div>`}
+function tryRes(w){const c=cfgOf(w.k),G=gap(),F=fv(c.m,c.r),pct=G?Math.min(1,F/G):1,n=months(),lo=fv(c.m,w.r[0]),hi=fv(c.m,w.r[2]),nd=need(c.r);
+ return`<div class="card" style="margin:14px 0 0;padding:16px;box-shadow:none;background:var(--bg)">
+<div class="row"><span>Khi ${esc(name())} nhập học (${entry()})</span><span class="money">${fmt(F)}</span></div>
+<div class="bar" style="margin:8px 0"><i style="width:${Math.max(3,pct*100)}%"></i></div>
+<div class="row"><span>Đạt mục tiêu</span><span class="money" style="color:${pct>=1?"var(--ok)":"var(--ac)"}">${Math.round(F/(G||1)*100)}%</span></div>
+<div class="row"><span>Ba mẹ góp tổng</span><span class="money">${fmt(c.m*n)}</span></div>
+${w.v>=3?`<div class="row"><span>Nếu thị trường kém</span><span class="money">${fmt(lo)}</span></div><div class="row"><span>Nếu thị trường thuận lợi</span><span class="money">${fmt(hi)}</span></div>`:""}
+${F<G?`<div class="tip" style="margin-top:10px"><b>Còn thiếu ${fmt(G-F)}.</b> Để đủ, mỗi tháng cần khoảng ${fmt(nd)}. <button class="lnk" data-act="fit" data-v="${w.k}">Đặt đúng mức này</button></div>`:`<div class="tip ok" style="margin-top:10px"><b>Đủ mục tiêu</b>${F-G>1?`, dư khoảng ${fmt(F-G)}`:""}.</div>`}
+</div>`}
+/* ---------- Các bước của ba mẹ ---------- */
+const chip=(on,act,val,txt)=>`<button class="chip" aria-pressed="${on}" data-act="${act}" data-v="${esc(val)}">${txt}</button>`;
+const STEPS=[
+()=>`<div class="hero">${bag(.35)}<div class="float f1">${icon("cal")}<b>5 phút</b>trả lời</div><div class="float f2"><b>4</b>cách chuẩn bị</div><div class="float f3">${icon("chat")}Hỏi chuyên gia</div></div>
+<div class="head"><span class="eyebrow">Hành trang vào đại học</span><h1>Xếp hành trang cho con <em>trong 5 phút</em></h1>
+<p>Ba mẹ trả lời vài câu, app tính ngay con cần chuẩn bị bao nhiêu và gợi ý cách đi phù hợp với nhà mình.</p></div>
+<label class="f" for="child">Ba mẹ gọi con là gì?</label><input id="child" type="text" maxlength="40" placeholder="Ví dụ: An" value="${esc(S.child)}" data-in="child">
+<label class="f">Năm học này con học lớp mấy?</label><div class="chips">${[6,7,8,9,10,11,12].map(g=>chip(S.grade===g,"grade",g,"Lớp "+g)).join("")}</div>
+<label class="f" for="parent">Tên ba hoặc mẹ (không bắt buộc)</label><input id="parent" type="text" maxlength="60" placeholder="Ví dụ: chị Lan" value="${esc(S.parent)}" data-in="parent">
+<label style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px"><input type="checkbox" data-in="consent" ${S.consent?"checked":""} style="width:22px;height:22px;margin-top:2px;accent-color:var(--g)"> <span>Tôi đồng ý chia sẻ kết quả với tư vấn viên của chương trình để được hỗ trợ. Thông tin chỉ dùng cho việc tư vấn và được xóa sau 90 ngày. Không đồng ý thì ba mẹ vẫn dùng app bình thường.</span></label>
+<div class="nav-btns"><button class="btn" data-act="next" ${S.grade?"":"disabled"}>Bắt đầu</button></div>`,
+()=>{const R=S.route&&ROUTES[S.route],t=target();return`
+<div class="head"><span class="eyebrow">Con đường</span><h1>Con muốn <em>đi đâu?</em></h1></div>
+<div class="card" style="text-align:center">${icon("map","")}<div class="big">${months()}</div><div>tháng nữa ${esc(name())} vào đại học <b>(năm ${entry()})</b></div></div>
+<label class="f">Ba mẹ đang nghĩ tới con đường nào?</label>
+<div class="opts">${Object.entries(ROUTES).map(([k,r])=>`<button class="opt" aria-pressed="${S.route===k}" data-act="route" data-v="${k}">${icon(r.ic)}<span class="tx"><b>${r.t}</b><span>${r.d}</span></span></button>`).join("")}</div>
+${R?`<label class="f">${S.route==="du"?"Nước và nhóm ngành":"Nhóm ngành"}</label><div class="chips">${Object.entries(R.m).map(([k,m])=>chip(S.major===k,"major",k,esc(m[0]))).join("")}</div>`:""}
+${R&&R.vn?`<label class="f">Con có học xa nhà không?</label><div class="chips">${chip(S.far,"far",1,"Có, ở trọ hoặc ký túc xá")}${chip(!S.far,"far",0,"Không, ở nhà")}</div>`:""}
+${t?`<div class="card"><div class="row"><span>Chi phí cả khóa nếu học hôm nay</span><span class="money">${fmt(t/Math.pow(1+(R.vn?G_VN:G_AB),entry()-BASE))}</span></div>
+<div class="row"><span>Ước tính khi ${esc(name())} vào học năm ${entry()}</span><span class="money">${fmt(t)}</span></div>
+<p class="note" style="margin:8px 0 0">${R.vn?"Gồm học phí"+(S.far?" và sinh hoạt phí 6 triệu/tháng":"")+"; học phí giả định tăng 8%/năm.":"Gồm học phí và sinh hoạt phí; quy đổi theo tỷ giá Vietcombank; giả định tăng 4%/năm."} Số liệu tham khảo, không phải học phí chính thức của trường.</p></div>`:""}
+<div class="nav-btns"><button class="btn ghost" data-act="back">Quay lại</button><button class="btn" data-act="next" ${t?"":"disabled"}>Tiếp tục</button></div>`},
+()=>`<div class="head"><span class="eyebrow">Tháp tài sản nhà mình</span><h1>Xếp <em>tháp tài sản</em> của gia đình</h1><p>Móng vững thì tầng trên mới bền. Chỉ cần chạm chọn, không hỏi thu nhập hay số tài khoản.</p></div>
+<div id="towerBox">${tower()}</div>
+<div class="card tier t1c"><div class="tier-h"><b>Tầng 1 · Móng bảo vệ</b><span>${t1Done()}/5 đã có</span></div>
+${[["ef","Quỹ dự phòng khẩn cấp (6–12 tháng chi tiêu cơ bản)","jar"],...SHIELDS].map(([k,t,ic])=>{const I=T1INFO[k],st=k==="ef"?S.ef:S.sh[k],has=k!=="ef"&&k!=="yte"&&st==="c";
+ return`<div class="t1row" style="display:block"><div class="t1h">${icon(ic)}<b>${t}</b><button class="ib" data-act="tip" data-k="${k}" aria-expanded="${S.tip===k}" aria-label="Giải thích ${t}">i</button></div>
+ ${S.tip===k?`<div class="info"><p><b>Là gì:</b> ${I.d}</p><p><b>Nên có bao nhiêu:</b> ${I.q}</p></div>`:""}
+ <div class="chips" style="margin-top:8px">${k==="ef"?[["0","Chưa có"],["lt6","Dưới 6 tháng"],["6to12","6–12 tháng"],["gt12","Trên 12 tháng"]].map(([v,l])=>chip(S.ef===v,"ef",v,l)).join(""):[["c","Đã có"],["k","Chưa có"],["u","Không rõ"]].map(([v,l])=>chip(st===v,"sh",k+":"+v,l)).join("")}</div>
+ ${has?`<label class="amt"><span class="l">${I.lab} <em>(không bắt buộc)</em></span><input type="text" inputmode="decimal" maxlength="12" placeholder="Ví dụ 200" value="${esc(amtOf(k))}" data-in="amt:${k}"><em>triệu</em></label>`:""}</div>`}).join("")}</div>
+<div class="card tier t2c"><div class="tier-h"><b>Tầng 2 · Tích lũy mục tiêu</b><span>Trọng tâm hôm nay</span></div>
+<div class="edu"><div class="t1h"><span class="lab" style="flex:1">Quỹ Giáo dục cho ${esc(name())} · mục tiêu ${fmt(target())}</span><button class="ib" data-act="tip" data-k="edu" aria-expanded="${S.tip==="edu"}" aria-label="Giải thích Quỹ Giáo dục">i</button></div>${S.tip==="edu"?`<div class="info"><p><b>Là gì:</b> ${T1INFO.edu.d}</p><p><b>Định lượng:</b> ${T1INFO.edu.q}</p></div>`:""}<div class="big" id="savedTxt" style="font-size:32px">${S.saved?fmt(S.saved):"Chưa có"}</div>
+<input type="range" min="0" max="${SAVED.length-1}" step="1" value="${SAVED.indexOf(S.saved)<0?0:SAVED.indexOf(S.saved)}" data-in="saved" aria-label="Số tiền đã để dành cho việc học"><p class="note" style="margin:0">Ba mẹ đã để dành bao nhiêu cho việc học? Kéo chọn khoảng gần đúng.</p></div>
+<label class="f" style="margin-top:0">Nhà mình còn mục tiêu nào khác? <span class="note">(chọn tối đa 3, ghi nhận để trao đổi khi tư vấn 1-1)</span></label>
+<div class="gchips">${G2.map(([k,t])=>`<button class="gchip" data-act="g2" data-k="${k}" aria-pressed="${!!(S.g2||{})[k]}">${(S.g2||{})[k]?"✓":"+"} ${t}</button>`).join("")}</div>
+${g2Sel().map(([k,t])=>`<label class="amt"><span class="l">${t}: cần khoảng bao nhiêu? <em>(không bắt buộc)</em></span><input type="text" inputmode="decimal" maxlength="12" placeholder="Ví dụ 2000" value="${esc(amtOf("g_"+k))}" data-in="amt:g_${k}"><em>triệu</em></label>`).join("")}</div>
+<div class="card tier t3c" style="opacity:.92"><div class="tier-h"><b style="color:var(--mute)">Tầng 3 · Tăng trưởng & dài hạn</b><span>Ngoài phạm vi hôm nay</span></div>
+<div class="gchips">${G3.map(([k,t])=>`<button class="gchip dim" data-act="g3" data-k="${k}" aria-pressed="${!!(S.g3||{})[k]}">${(S.g3||{})[k]?"✓":"☆"} ${t}</button>`).join("")}</div>
+<p class="note" style="margin:8px 0 0">Hội thảo hôm nay tập trung cho Quỹ Giáo dục. Ba mẹ chạm vào mục quan tâm để tư vấn viên chuẩn bị cho buổi sau.</p></div>
+<details class="card"><summary style="cursor:pointer;font-weight:600">Thêm thông tin (không bắt buộc)</summary>
+<label class="f">Thu nhập của gia đình</label><div class="chips">${[["on","Ổn định hằng tháng"],["var","Lúc nhiều lúc ít"],["","Bỏ qua"]].map(([v,t])=>chip(S.income===v,"income",v,t)).join("")}</div>
+<label class="f">Khoản vay đang trả</label><div class="chips">${[["no","Không có"],["yes","Có"],["","Bỏ qua"]].map(([v,t])=>chip(S.loan===v,"loan",v,t)).join("")}</div></details>
+<div class="nav-btns"><button class="btn ghost" data-act="back">Quay lại</button><button class="btn" data-act="next" ${S.ef?"":"disabled"}>Xem kết quả</button></div>`,
+()=>{const t=target(),pct=t?Math.min(1,S.saved/t):0,miss=[];return`
+<div class="hero" style="min-height:220px">${bag(pct)}<div class="float f1"><b>${Math.round(pct*100)}%</b>đã chuẩn bị</div><div class="float f2"><b>${months()}</b>tháng còn lại</div></div>
+<div class="head"><span class="eyebrow">Bức tranh của nhà mình</span><h1>Ba mẹ đã chuẩn bị được <em>${Math.round(pct*100)}%</em> hành trang cho ${esc(name())}</h1></div>
+<div class="card"><div class="bar" aria-hidden="true"><i style="width:${Math.max(3,pct*100)}%"></i></div>
+<div class="row" style="margin-top:8px"><span>Mục tiêu khi con vào học (${entry()})</span><span class="money">${fmt(t)}</span></div>
+<div class="row"><span>Ba mẹ đã có</span><span class="money">${S.saved?fmt(S.saved):"0"}</span></div>
+<div class="row"><span>Còn cần chuẩn bị</span><span class="money" style="color:var(--a)">${fmt(gap())}</span></div>
+<div class="row"><span>Nếu chỉ để dành, mỗi tháng khoảng</span><span class="money">${fmt(plain())}</span></div></div>
+<h2>Tháp <em>tài sản</em> của gia đình</h2>
+<div class="card">${tower()}
+${t1Items().map(([k,l,ic,v])=>`<div class="shield">${icon(ic)}<span style="flex:1">${l}${amtStr(k)?`<br><span class="note">${T1INFO[k].lab}: ${amtStr(k)}</span>`:""}${v==="c"&&k!=="ef"?`<br><span class="note" style="color:var(--ac)">Cần kiểm tra lại quyền lợi để đảm bảo đủ mức bảo vệ cần thiết</span>`:""}</span><span class="pill ${v==="c"?"ok":v==="k"?"todo":"unk"}">${v==="c"?"Đã có":v==="k"?"Chưa có":"Cần kiểm tra"}</span></div>`).join("")}
+${g2Sel().length?`<p class="note" style="margin:10px 0 0">Mục tiêu khác ở tầng 2: <b>${g2Sel().map(([k,t])=>t+(amtStr("g_"+k)?" ("+amtStr("g_"+k)+")":"")).join(", ")}</b> · trao đổi khi tư vấn 1-1.</p>`:""}</div>
+${t1Done()<5?`<div class="tip"><b>Xây móng trước:</b> ${t1Items().filter(x=>x[3]!=="c").map(x=>x[1].toLowerCase()).join(", ")}. Móng vững thì Quỹ Giáo dục ở tầng 2 mới không bị đứt gãy khi có rủi ro. Nếu ba mẹ chưa chắc, tư vấn viên sẽ kiểm tra cùng trong buổi 1-1.</div>`:`<div class="tip">Móng bảo vệ đã đủ 5/5. Ba mẹ có thể dồn sức cho Quỹ Giáo dục của con.</div>`}
+<div class="nav-btns"><button class="btn ghost" data-act="back">Quay lại</button><button class="btn" data-act="next">Chọn cách đi</button></div>`},
+()=>{const G=gap(),n=months(),ch=S.choice&&W(S.choice);return`
+<div class="head"><span class="eyebrow">Chọn cách đi</span><h1>Thử <em>từng cách</em> để đủ hành trang cho ${esc(name())}</h1><p>Mỗi cách cho một kết quả khác nhau. Bấm "Thử & tùy chỉnh" để đổi số tiền góp và xem kết quả ngay.</p></div>
+<div class="card goal"><div><span class="note">Còn cần chuẩn bị</span><div class="money" style="font-size:28px">${fmt(G)}</div></div><div style="text-align:right"><span class="note">Thời gian</span><div class="money" style="font-size:28px">${n} tháng</div></div></div>
+${G<=0?`<div class="tip">Ba mẹ đã có đủ cho mục tiêu này. Hãy hỏi chuyên gia cách giữ khoản này an toàn đến khi con nhập học.</div>`:
+`${compare()}<div class="mix">${WAYS.map(w=>wayCard(w)).join("")}</div>`}
+${ch?`<div class="chosen">${icon(ch.ic)}<div><span class="note">Ba mẹ chọn</span><b>${ch.t}</b><span>${(s=>s[0].toUpperCase()+s.slice(1))(wayLine(ch,cfgOf(ch.k)))}</span></div></div>`:""}
+<p class="note">Mức sinh lời chỉ để minh họa, không phải cam kết lợi nhuận và không phải lời khuyên đầu tư. Chứng chỉ quỹ và cổ phiếu nên tìm hiểu thêm với đơn vị được cấp phép. Ba mẹ có thể kết hợp nhiều cách khi tư vấn 1-1.</p>
+<div class="nav-btns"><button class="btn ghost" data-act="back">Quay lại</button><button class="btn" data-act="next">Hỏi chuyên gia</button></div>`},
+()=>{const R=ROUTES[S.route],ch=S.choice&&W(S.choice),cc=S.choice?cfgOf(S.choice):null,sum=planText();return`
+<div class="head"><span class="eyebrow">Hỏi chuyên gia</span><h1>Ba mẹ còn <em>băn khoăn</em> điều gì?</h1><p>Câu hỏi được gửi lên phần Panel. Tư vấn viên sẽ trả lời kỹ hơn trong buổi 1-1.</p></div>
+<div class="card"><div class="card-h">${icon("chat")}<label class="f" for="q" style="margin:0">Gửi câu hỏi lên phần Panel</label></div>
+<textarea id="q" rows="3" maxlength="500" placeholder="Ví dụ: Thu nhập không đều thì nên ưu tiên quỹ nào trước?" data-in="q">${esc(S.q)}</textarea>
+<button class="btn" data-act="ask" style="margin-top:10px;width:100%">${S.asked?"Đã gửi · Gửi lại":"Gửi câu hỏi"}</button></div>
+<div class="card"><div class="card-h">${icon("cal")}<label class="f" style="margin:0">Đặt lịch tư vấn 1-1 (miễn phí)</label></div>
+<label class="f">Chọn ngày</label><div class="chips">${DAYS.map(d=>chip(S.day===d,"day",d,d)).join("")}${chip(S.day==="khac","day","khac","Ngày khác")}</div>
+${S.day==="khac"?`<label class="f" for="other">Ba mẹ muốn hẹn ngày giờ nào?</label><input id="other" type="text" maxlength="80" data-in="other" value="${esc(S.other)}" placeholder="Ví dụ: tối thứ Sáu 18/12, sau 20:00">`:
+`<label class="f">Chọn buổi</label><div class="chips">${SESS.map(x=>chip(S.sess===x,"sess",x,x)).join("")}</div>`}
+<label class="f">Hình thức</label><div class="chips">${["Gặp trực tiếp","Gọi điện","Online"].map(m=>chip(S.mode===m,"mode",m,m)).join("")}</div>
+<label class="f" for="phone">Số điện thoại để tư vấn viên xác nhận</label><input id="phone" type="tel" maxlength="20" inputmode="tel" value="${esc(S.phone)}" data-in="phone" placeholder="09xx xxx xxx">
+<button class="btn" id="bookBtn" data-act="book" style="margin-top:12px;width:100%" ${slotStr()&&S.mode?"":"disabled"}>${S.booked?"Đã đặt lịch · Cập nhật":"Đặt lịch"}</button></div>
+<h2>Kế hoạch <em>mang về</em></h2>
+${planCard()}
+<div class="card take"><div class="btn-row" style="margin-top:0"><button class="btn" data-act="pdf" id="pdfBtn">Lưu bản PDF</button><button class="btn ghost" data-act="copy" data-sum="${esc(sum)}">Sao chép</button></div>
+<label class="f" for="email">Nhận kế hoạch qua email <span class="note">(cần cả email và số điện thoại)</span></label>
+<div class="ctc"><input id="email" type="email" inputmode="email" maxlength="80" data-in="email" value="${esc(S.email)}" placeholder="Email *" autocomplete="email"><input id="phone2" type="tel" inputmode="tel" maxlength="20" data-in="phone" value="${esc(S.phone)}" placeholder="Số điện thoại *" autocomplete="tel"></div>
+<button class="btn" data-act="email" style="width:100%;margin-top:10px">${S.emailReq?"Đã ghi nhận · Gửi lại":"Gửi kế hoạch cho tôi"}</button>
+${GAS?(S.emailSent?`<p class="note" style="margin-top:8px">Đã gửi bản PDF kế hoạch tới ${esc(S.email)}. Ba mẹ kiểm tra cả hộp thư Quảng cáo/Spam nếu chưa thấy nhé.</p>`:""):S.emailReq?`<p class="note" style="margin-top:8px">Đã ghi nhận ${esc(S.email)}. Tư vấn viên sẽ gửi bản PDF kế hoạch tới email này sau buổi hội thảo. <a href="mailto:${encodeURIComponent(S.email.trim())}?subject=${encodeURIComponent("Hành trang của "+name())}&body=${encodeURIComponent(sum)}">Hoặc tự gửi ngay bằng ứng dụng email của ba mẹ</a>.</p>`:""}</div>
+${!S.consent?`<p class="note">Ba mẹ chưa đồng ý chia sẻ, nên câu hỏi và lịch hẹn chỉ lưu trên máy này. Hãy báo tư vấn viên ở bàn.</p>`:""}
+<div class="nav-btns"><button class="btn ghost" data-act="back">Quay lại</button><button class="btn soft" data-act="reset">Làm lại từ đầu</button></div>`}];
+
+
+/* ---------- Xuất PDF ---------- */
+let dl=null;(async()=>{try{if(window.claude)dl=await claude.use("downloads")}catch(e){dl=null}})();
+const GAS=true,API="https://script.google.com/macros/s/AKfycbw_b_c8JkRl7hDA-RGYmXHwtmknx8XZBYpLxpm-o7t0FJQ4H5Z2odtbgqLaUW-PZqpVAA/exec";
+const gas=(fn,a)=>fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:fn,data:a})}).then(r=>{if(!r.ok)throw new Error("net");return r.json()});
+const fileName=()=>"Hanh-trang-"+(S.child.trim()||"cua-con").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").replace(/[^A-Za-z0-9]+/g,"-")+".pdf";
+const loadJs=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+function planCard(){const R=ROUTES[S.route],ch=S.choice&&W(S.choice),cc=S.choice?cfgOf(S.choice):null,t=target(),sv=S.saved||0,pct=t?Math.min(100,Math.round(sv/t*100)):0,ac=acts(),dn=S.done||{},nd=ac.filter((_,i)=>dn[i]).length,bk=S.booked&&slotStr();
+ return`<div class="plan"><div class="plan-top"><span class="ey">Đếm ngược đến giảng đường</span><h3>Hành trang của ${esc(name())}</h3>
+ <div class="plan-tags"><span>Lớp ${S.grade}</span><span>${R.t} · ${esc(R.m[S.major][0])}</span><span class="hot">Vào đại học ${entry()} · còn ${months()} tháng</span></div></div>
+ <div class="plan-body"><div class="plan-prog"><span>Đã chuẩn bị được</span><b>${pct}%</b></div><div class="plan-bar"><i style="width:${Math.max(pct,2)}%"></i></div>
+ <div class="plan-num"><div><span>Mục tiêu</span><b>${fmt(t)}</b></div><div><span>Đã có</span><b>${sv?fmt(sv):"0"}</b></div><div class="gap"><span>Còn cần</span><b>${fmt(gap())}</b></div></div>
+ <div style="margin:14px 0 4px">${tower()}</div><div class="plan-rows"><div class="plan-row">${icon(ch?ch.ic:"jar")}<div class="t"><span>Cách chuẩn bị</span><b>${ch?ch.t+(ch.k==="bh"?" · phí ":" · góp ")+fmt(cc.m)+"/tháng":"Trao đổi khi tư vấn 1-1"}</b></div><em class="pill ${ch?"ok":"todo"}">${ch?"Đã chọn":"Chưa chọn"}</em></div>
+ <div class="plan-row">${icon("cal")}<div class="t"><span>Lịch tư vấn 1-1</span><b>${bk?esc(slotStr())+" · "+esc(S.mode):"Chọn ngày ở phần đặt lịch phía trên"}</b></div><em class="pill ${bk?"ok":"todo"}">${bk?"Đã đặt":"Chưa đặt"}</em></div></div>
+ <div class="plan-h"><b>Việc cần làm</b><span>${nd}/${ac.length} việc xong</span></div>
+ <ul class="todo-list">${ac.map(([x,w,g],i)=>(i===0||ac[i-1][2]!==g?`<li class="grp g-${g}">${AGRP[g]}</li>`:"")+`<li class="it-${g} ${dn[i]?"done":""}"><button class="ck" data-act="done" data-i="${i}" aria-pressed="${!!dn[i]}" aria-label="Đánh dấu xong">${dn[i]?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':""}</button><div class="tx">${esc(x)}<br><span class="due">${esc(w)}</span></div></li>`).join("")}</ul>
+ </div></div>`}
+function planText(){const R=ROUTES[S.route],ch=S.choice&&W(S.choice),cc=S.choice?cfgOf(S.choice):null;return `Hành trang của ${name()} (lớp ${S.grade})\n- Con đường: ${R.t} · ${R.m[S.major][0]}\n- Vào đại học: ${entry()} (còn ${months()} tháng)\n- Mục tiêu: ${fmt(target())} · Đã có: ${S.saved?fmt(S.saved):"0"} · Còn cần: ${fmt(gap())}\n- Tháp tài sản: móng bảo vệ ${t1Done()}/5 · tháp vững ${vung()}%${g2Sel().length?" · mục tiêu khác: "+g2Sel().map(x=>x[1]).join(", "):""}\n- Cách chuẩn bị: ${ch?ch.t+" · "+wayLine(ch,cc):"chưa chọn, sẽ trao đổi khi tư vấn 1-1"}\n- Lịch tư vấn 1-1: ${S.booked&&slotStr()?slotStr()+" · "+S.mode:"chưa đặt"}\n\nViệc cần làm:\n${acts().map(([t,w])=>"☐ "+t+" ("+w+")").join("\n")}`}
+const FP_LOGO="data:image/png;base64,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";
+const AGRP={t1:"Tầng 1 · Móng bảo vệ",edu:"Tầng 2 · Quỹ Giáo dục",g2:"Tầng 2 · Mục tiêu khác",next:"Bước tiếp theo"};
+function acts(){const R=ROUTES[S.route],ch=S.choice&&W(S.choice),cc=S.choice?cfgOf(S.choice):null,a=[],G=fmt(gap()),am=k=>amtStr(k)?" ("+amtStr(k)+")":"",sv=k=>S.sh[k]||"u";
+ const P=(t,w,g)=>a.push([t,w,g]);
+ if(efOk())P("Giữ quỹ dự phòng"+am("ef")+" ở tài khoản rút được ngay; tăng thêm khi chi tiêu gia đình tăng.","Rà lại mỗi 6 tháng","t1");
+ else P("Xây quỹ dự phòng khẩn cấp đủ 6–12 tháng chi tiêu cơ bản"+am("ef")+", để ở tài khoản rút được ngay, trước khi góp cho mục tiêu dài hạn.","Trong 3 tháng tới","t1");
+ const INS=[["yte","BHYT"],["sk","BH sức khỏe"],["tc","BH nhân thọ"]],byS=v=>INS.filter(([k])=>sv(k)===v),lst=(L,f)=>L.map(([k,n])=>n+(f&&amtStr(k)?" "+amtStr(k):"")).join(", ");
+ if(byS("c").length)P("Kiểm tra lại các bảo hiểm đang có ("+lst(byS("c"),1)+") để đảm bảo đủ hạn mức bảo vệ.","Trước buổi 1-1","t1");
+ if(byS("k").length)P("Bổ sung bảo hiểm còn thiếu ("+lst(byS("k"))+"); tư vấn viên đề xuất mức bảo vệ và gói vừa ngân sách trong buổi 1-1.","Ưu tiên tháng này","t1");
+ if(byS("u").length)P("Tìm lại thẻ, hợp đồng "+lst(byS("u"))+" (nếu có) để tư vấn viên kiểm tra quyền lợi.","Trước buổi 1-1","t1");
+ ({c:()=>P("Rà soát quỹ hưu trí"+am("ht")+": mức góp đã đạt 10–15% thu nhập chưa, và có tách riêng khỏi quỹ học của con không.","Rà lại mỗi năm","t1"),
+   k:()=>P("Bắt đầu quỹ hưu trí riêng, góp đều 10–15% thu nhập mỗi tháng; tư vấn viên gợi ý kênh phù hợp trong buổi 1-1.","Trong 3 tháng tới","t1"),
+   u:()=>P("Kiểm tra các khoản tích lũy hưu trí đang có (bảo hiểm hưu trí, quỹ hưu trí tự nguyện).","Trước buổi 1-1","t1")})[sv("ht")]();
+ P(ch?(ch.k==="bh"?"Chốt bảo hiểm giáo dục với mức phí khoảng "+fmt(cc.m)+"/tháng ("+bhPct(cc)+"% thu nhập), vừa bảo vệ người trụ cột vừa tích lũy; phần Quỹ Giáo dục còn thiếu kết hợp thêm một kênh tích lũy.":"Chốt cách chuẩn bị: "+ch.t.toLowerCase()+", góp "+fmt(cc.m)+"/tháng, cài trích tự động ngay sau ngày nhận lương."):"Chọn cách chuẩn bị và số tiền góp mỗi tháng cho phần còn thiếu ("+G+").",ch?"Từ tháng 1/2027":"Trong buổi 1-1","edu");
+ P("Mở tài khoản hoặc hợp đồng riêng cho Quỹ Giáo dục của "+name()+", không dùng chung với chi tiêu hằng ngày.","Trong tháng 12","edu");
+ P("Bảo vệ Quỹ Giáo dục: đảm bảo kế hoạch vẫn tiếp tục nếu người trụ cột gặp rủi ro (quyền lợi miễn đóng phí hoặc bảo hiểm cho người trụ cột).","Trong buổi 1-1","edu");
+ P("Đối chiếu mục tiêu "+fmt(target())+" với học phí thực tế mỗi khi "+name()+" lên lớp mới; điều chỉnh mức góp nếu cần.","Hằng năm","edu");
+ if(g2Sel().length)P("Lên kế hoạch cho "+g2Sel().map(([k,t])=>t.toLowerCase()+(amtStr("g_"+k)?" ("+amtStr("g_"+k)+")":"")).join(", ")+" sau khi móng đã vững.","Trong buổi 1-1","g2");
+ P(S.booked&&slotStr()?"Tham gia buổi tư vấn 1-1: "+slotStr()+" · "+S.mode+". Mang theo bản kế hoạch này và các hợp đồng bảo hiểm đang có.":"Đặt lịch tư vấn 1-1 với tư vấn viên để xem kỹ kế hoạch.",S.booked&&slotStr()?"Theo lịch đã đặt":"Trong tuần này","next");
+ P("Cùng "+name()+" nói chuyện về con đường "+R.t.toLowerCase()+" · "+R.m[S.major][0]+" và mục tiêu học tập năm nay.","Cuối tuần này","next");
+ P("Xem lại tháp tài sản mỗi 6 tháng, hoặc khi thu nhập hay học phí thay đổi.","Tháng 6/2027","next");return a}
+function sheet(){const R=ROUTES[S.route],ch=S.choice&&W(S.choice),cc=S.choice?cfgOf(S.choice):null,t=target(),G=gap(),d=new Date();
+ const actTable=L=>`<table style="width:100%;border-collapse:collapse;background:#fff;border:1px solid #dcebe2;font-size:13px"><tr style="background:#e3f6ec;text-align:left"><th style="padding:8px 10px;width:34px">Xong</th><th style="padding:8px 10px">Việc cần làm</th><th style="padding:8px 10px;width:110px">Khi nào</th><th style="padding:8px 10px;width:170px">Ghi chú</th></tr>
+${L.map(([t,w,g],i,A)=>(i===0||A[i-1][2]!==g?`<tr><td colspan="4" style="padding:7px 10px 3px;background:#eef7f1;font:700 11.5px 'Space Grotesk',sans-serif;color:${g==="t1"?"#e8792b":g==="next"?"#5d6b62":"#13784f"}">${AGRP[g]}</td></tr>`:"")+`<tr style="border-top:1px solid #dcebe2;vertical-align:top"><td style="padding:10px 10px"><div style="width:16px;height:16px;border:1.6px solid #13784f;border-radius:4px"></div></td><td style="padding:8px 10px;min-height:22px">${esc(t)||"&nbsp;"}</td><td style="padding:10px;color:#f08a3e;font-weight:600">${esc(w)}</td><td style="padding:10px"><div style="border-bottom:1px dotted #b7cfc0;height:20px"></div></td></tr>`).join("")}</table>`,L2=acts().filter(x=>x[2]==="t1"||x[2]==="edu"),L3=acts().filter(x=>x[2]!=="t1"&&x[2]!=="edu");
+ const shields=t1Items().map(x=>[x[1]+(amtStr(x[0])?" ("+amtStr(x[0])+")":""),x[3]]);
+ const box=(l,v,c)=>`<div style="flex:1;background:#fff;border:1px solid #dcebe2;border-radius:14px;padding:12px 14px"><div style="font-size:12px;color:#5d6b62">${l}</div><div style="font:700 22px 'Space Grotesk',sans-serif;color:${c||"#13784f"}">${v}</div></div>`;
+ return`<div style="width:794px;min-height:1123px;box-sizing:border-box;padding:44px 48px;background:#f4fbf6;color:#1d2b24;font:14px/1.55 Inter,sans-serif">
+<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #13784f;padding-bottom:12px"><div style="font:700 20px 'Space Grotesk',sans-serif;color:#13784f">Hành Trang Của Con</div><div style="text-align:right"><img src="${FP_LOGO}" alt="FinPeace" style="height:22px;width:auto;display:block;margin-left:auto"><div style="font-size:11px;color:#5d6b62;margin-top:4px">Đếm Ngược Đến Giảng Đường · ${d.toLocaleDateString("vi-VN")}</div></div></div>
+<div style="font:700 28px/1.2 'Space Grotesk',sans-serif;margin:14px 0 2px">Hành trang của ${esc(name())}</div>
+<div style="color:#5d6b62">${esc(S.parent.trim()?"Gia đình "+S.parent.trim()+" · ":"")}Lớp ${S.grade} · ${esc(R.t)} · ${esc(R.m[S.major][0])}${R.vn?(S.far?" · học xa nhà":" · ở nhà"):""}</div>
+<div style="display:flex;gap:10px;margin:8px 0 10px">${box("Mục tiêu khi nhập học ("+entry()+")",fmt(t))}${box("Ba mẹ đã có",S.saved?fmt(S.saved):"0")}${box("Còn cần chuẩn bị",fmt(G),"#f08a3e")}${box("Thời gian còn lại",months()+" tháng")}</div>
+<div style="font:700 17px 'Space Grotesk',sans-serif;margin:12px 0 6px">Cách chuẩn bị ba mẹ chọn</div>
+<div style="background:#fff;border:1px solid #dcebe2;border-radius:14px;padding:10px 14px">${ch?(ch.k==="bh"?`<b>${ch.t}</b><br>Phí ${fmt(cc.m)}/tháng (khoảng ${bhPct(cc)}% thu nhập gia đình) · vừa bảo vệ người trụ cột vừa tích lũy cho con`:`<b>${ch.t}</b><br>Góp ${fmt(cc.m)}/tháng · sinh lời minh họa ${pctStr(cc.r)}/năm · dự kiến khi nhập học khoảng <b>${fmt(fv(cc.m,cc.r))}</b> (${Math.round(fv(cc.m,cc.r)/(G||1)*100)}% phần còn cần)`):"Chưa chọn. Ba mẹ sẽ trao đổi thêm trong buổi tư vấn 1-1."}</div>
+<div style="font:700 17px 'Space Grotesk',sans-serif;margin:12px 0 6px">So sánh 4 cách</div>
+<table style="width:100%;border-collapse:collapse;background:#fff;border:1px solid #dcebe2;border-radius:14px;overflow:hidden;font-size:12px;line-height:1.4;table-layout:fixed"><tr style="background:#e3f6ec;text-align:left"><th style="padding:6px 10px;width:15%">Cách</th><th style="padding:6px 10px;width:13%">Sinh lời</th><th style="padding:6px 10px;width:13%">Góp/tháng</th><th style="padding:6px 10px">Điểm mạnh</th><th style="padding:6px 10px">Cần lưu ý</th></tr>
+${WAYS.map(w=>`<tr style="border-top:1px solid #dcebe2;vertical-align:top"><td style="padding:6px 10px"><b>${w.s}</b></td><td style="padding:6px 10px">${w.k==="bh"?"Không so theo sinh lời":pctStr(w.r[1])+"/năm"}</td><td style="padding:6px 10px">${w.k==="bh"?"5–10% thu nhập":fmt(need(w.r[1]))}</td><td style="padding:6px 10px">${w.pro[0]}</td><td style="padding:6px 10px">${w.con[0]}</td></tr>`).join("")}</table>
+${(()=>{const d=t1Done(),ok=d===5,t=target(),ep=t?Math.min(100,Math.round((S.saved||0)/t*100)):0;const bar=(w,bg,fg,b,sub)=>`<div style="width:${w}%;margin:0 auto 4px;background:${bg};color:${fg};border-radius:10px;padding:7px 10px;text-align:center"><div style="font:700 12.5px 'Space Grotesk',sans-serif">${b}</div><div style="font-size:11px;opacity:.9">${sub}</div></div>`;
+ return`<div style="font:700 17px 'Space Grotesk',sans-serif;margin:16px 0 8px">Tháp tài sản của gia đình</div><div style="display:flex;gap:18px;align-items:center"><div style="flex:1.1">${bar(46,"#fff1c7","#8a6512","Tầng 3 · Tăng trưởng",g3Sel().length?"Quan tâm: "+g3Sel().map(x=>x[1]).join(", "):"Ngoài phạm vi hôm nay")}${bar(72,"#1fa971","#fff","Tầng 2 · Tích lũy mục tiêu","Quỹ Giáo dục "+ep+"% · còn cần "+fmt(gap())+(g2Sel().length?" · +"+g2Sel().length+" mục tiêu":""))}${bar(100,ok?"#13784f":"#e8792b","#fff","Tầng 1 · Móng bảo vệ",d+"/5 lá chắn"+(ok?"":" · cần bổ sung"))}</div>
+ <div style="flex:.9;text-align:center"><div style="font:700 40px 'Space Grotesk',sans-serif;color:#13784f">${vung()}%</div><div style="font-size:12px;color:#5d6b62">tháp vững</div>${ok?"":`<div style="margin-top:6px;font-size:12px;color:#e8792b;font-weight:600">Xây móng trước rồi mới tăng tốc tầng trên</div>`}</div></div>`})()}
+<div style="font-size:12.5px;font-weight:600;margin:10px 0 6px">Tầng 1 · Móng bảo vệ (${t1Done()}/5)</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">${shields.map(([l,v])=>`<span style="padding:6px 12px;border-radius:99px;border:1px solid ${v==="c"?"#bfe8d2":"#ffd3b0"};background:${v==="c"?"#e3f6ec":"#fff0e2"};font-size:12.5px">${l}: <b>${v==="c"?"Đã có":v==="k"?"Chưa có":"Cần kiểm tra"}</b></span>`).join("")}</div>
+<div style="font-size:12.5px;color:#5d6b62;margin-top:8px"><b style="color:#1d2b24">Tầng 2:</b> Quỹ Giáo dục cho ${esc(name())}${g2Sel().length?" · mục tiêu khác: "+g2Sel().map(x=>x[1]).join(", "):""}${g3Sel().length?` &nbsp;·&nbsp; <b style="color:#1d2b24">Tầng 3 quan tâm:</b> ${g3Sel().map(x=>x[1]).join(", ")}`:""}</div>
+<div style="font-size:12.5px;color:#5d6b62;margin-top:6px"><b style="color:#1d2b24">Lịch tư vấn 1-1:</b> ${S.booked&&slotStr()?esc(slotStr())+" · "+esc(S.mode):"chưa đặt lịch"}${S.q.trim()?` &nbsp;·&nbsp; <b style="color:#1d2b24">Câu hỏi:</b> <i>${esc(S.q.trim().slice(0,160))}</i>`:""}</div>
+</div><div style="width:794px;min-height:1123px;box-sizing:border-box;padding:44px 48px;background:#f4fbf6;color:#1d2b24;font:14px/1.55 Inter,sans-serif">
+<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #13784f;padding-bottom:12px"><div style="font:700 20px 'Space Grotesk',sans-serif;color:#13784f">Hành Trang Của Con</div><div style="text-align:right"><img src="${FP_LOGO}" alt="FinPeace" style="height:22px;width:auto;display:block;margin-left:auto"><div style="font-size:11px;color:#5d6b62;margin-top:4px">Trang 2 · Việc cần làm</div></div></div>
+<div style="font:700 26px/1.2 'Space Grotesk',sans-serif;margin:22px 0 4px">Việc ba mẹ cần làm: móng bảo vệ & Quỹ Giáo dục</div>
+<div style="color:#5d6b62;margin-bottom:14px">Đánh dấu khi xong, ghi chú ngày làm và điều cần nhớ. Dán lên chỗ dễ thấy để cả nhà cùng theo dõi.</div>
+${actTable(L2)}
+</div><div style="width:794px;min-height:1123px;box-sizing:border-box;padding:44px 48px;background:#f4fbf6;color:#1d2b24;font:14px/1.55 Inter,sans-serif">
+<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #13784f;padding-bottom:12px"><div style="font:700 20px 'Space Grotesk',sans-serif;color:#13784f">Hành Trang Của Con</div><div style="text-align:right"><img src="${FP_LOGO}" alt="FinPeace" style="height:22px;width:auto;display:block;margin-left:auto"><div style="font-size:11px;color:#5d6b62;margin-top:4px">Trang 3 · Việc tiếp theo</div></div></div>
+<div style="font:700 26px/1.2 'Space Grotesk',sans-serif;margin:22px 0 4px">Việc tiếp theo</div>
+<div style="color:#5d6b62;margin-bottom:14px">Sau khi móng vững và Quỹ Giáo dục đã chạy, đây là các bước tiếp theo của gia đình.</div>
+${actTable(L3)}
+<div style="font:700 17px 'Space Grotesk',sans-serif;margin:22px 0 8px">Ghi chú của ba mẹ</div>
+<div style="background:#fff;border:1px solid #dcebe2;border-radius:14px;padding:6px 16px">${Array(Math.max(4,12-L3.length)).fill('<div style="border-bottom:1px dotted #b7cfc0;height:30px"></div>').join("")}</div>
+<div style="display:flex;gap:14px;align-items:center;margin-top:22px;background:#13784f;color:#fff;border-radius:16px;padding:16px 20px"><div style="flex:1"><div style="font:700 16px 'Space Grotesk',sans-serif">Cần hỏi thêm? Liên hệ tư vấn viên</div><div style="font-size:12.5px;opacity:.85;margin-top:4px">Cập nhật kế hoạch bất cứ lúc nào tại <b>finpeace.cloud/hanhtrangchocon</b></div><div style="font-size:12.5px;opacity:.85;margin-top:6px">Tư vấn viên: <span style="display:inline-block;width:170px;border-bottom:1px solid rgba(255,255,255,.6)"></span>&nbsp; Điện thoại/Zalo: <span style="display:inline-block;width:130px;border-bottom:1px solid rgba(255,255,255,.6)"></span></div></div><div style="background:#f08a3e;border-radius:99px;padding:8px 16px;font-weight:600;white-space:nowrap">Hẹn 1-1 miễn phí</div></div>
+<div style="margin-top:26px;padding-top:12px;border-top:1px solid #dcebe2;font-size:11px;color:#5d6b62">Số liệu chi phí là ước tính tham khảo (học phí trong nước theo VnExpress 2024–2025, du học theo IDP Vietnam, tỷ giá Vietcombank), không phải học phí chính thức. Mức sinh lời chỉ để minh họa, không phải cam kết lợi nhuận và không phải lời khuyên đầu tư. Quyền lợi bảo hiểm tùy điều khoản từng sản phẩm.</div></div>`}
+async function buildPdf(){await loadJs("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");await loadJs("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+ try{await document.fonts.ready}catch(e){}
+ const box=document.createElement("div");box.style.cssText="position:fixed;left:-10000px;top:0";box.innerHTML=sheet();document.body.appendChild(box);
+ try{const pdf=new jspdf.jsPDF({unit:"mm",format:"a4"}),W2=210;let first=true;
+  for(const pg of [...box.children]){const cv=await html2canvas(pg,{scale:2,backgroundColor:"#f4fbf6"}),H=cv.height*W2/cv.width,img=cv.toDataURL("image/jpeg",.85);
+   let y=0;if(!first)pdf.addPage();first=false;pdf.addImage(img,"JPEG",0,0,W2,H);while(H-y>297.5){y+=297;pdf.addPage();pdf.addImage(img,"JPEG",0,-y,W2,H)}}
+  return pdf}finally{box.remove()}}
+async function makePdf(btn){const old=btn.textContent;btn.disabled=true;btn.textContent="Đang tạo PDF…";
+ try{const pdf=await buildPdf();
+  if(dl){await dl.save({filename:fileName(),data:pdf.output("blob")});toast("Đã lưu bản PDF")}
+  else{try{pdf.save(fileName())}catch(e){window.open(URL.createObjectURL(pdf.output("blob")),"_blank")}toast("Đã tạo bản PDF")}}
+ catch(e){toast(e&&e.code==="declined"?"Ba mẹ đã hủy lưu file":e&&e.code==="host_unavailable"?"Ứng dụng này chưa lưu được file, hãy mở trên trình duyệt":"Chưa tạo được PDF, ba mẹ thử lại nhé")}
+ finally{btn.disabled=false;btn.textContent=old}}
+function mailData(){const R=ROUTES[S.route],ch=S.choice&&W(S.choice),cc=S.choice?cfgOf(S.choice):null,t=target(),L={c:"Đã có",k:"Chưa có",u:"Chưa rõ"};
+ const grp={};acts().forEach(([tx,w,g])=>{(grp[g]=grp[g]||[]).push([tx,w])});
+ return{child:name(),grade:S.grade,route:R?R.t+" · "+R.m[S.major][0]:"",entry:entry(),months:months(),target:fmt(t),saved:S.saved?fmt(S.saved):"0",gap:fmt(gap()),pct:t?Math.min(100,Math.round((S.saved||0)/t*100)):0,vung:vung(),
+  t1:t1Items().map(x=>[x[1],L[x[3]]||"Chưa rõ",x[3]]),g2:g2Sel().map(x=>x[1]),way:ch?ch.t:"",monthly:cc?fmt(cc.m)+(ch.k==="bh"?" ("+bhPct(cc)+"% thu nhập)":""):"",fv:cc&&ch.k!=="bh"?fmt(fv(cc.m,cc.r)):"",rate:cc&&ch.k!=="bh"?pctStr(cc.r):"",slot:S.booked&&slotStr()?slotStr():"",
+  groups:Object.keys(AGRP).filter(k=>grp[k]).map(k=>[AGRP[k],grp[k]])}}
+async function emailPdf(btn){const old=btn.textContent;btn.disabled=true;btn.textContent="Đang gửi…";
+ try{const pdf=await buildPdf(),b64=pdf.output("datauristring").split(",")[1];
+  const r=await gas("sendPlan",{id:leadId(),email:S.email.trim(),name:name(),parent:S.parent.trim(),file:fileName(),pdf:b64,summary:planText(),plan:mailData()});
+  if(r&&r.ok){S.emailSent=true;save();render();toast("Đã gửi kế hoạch tới "+S.email.trim())}else toast(r&&r.msg||"Chưa gửi được email, ba mẹ thử lại nhé")}
+ catch(e){toast("Chưa gửi được email, ba mẹ thử lại nhé")}finally{btn.disabled=false;btn.textContent=old}}
+/* ---------- Điều hướng & sự kiện ---------- */
+const app=document.getElementById("app");
+function render(){if(S.step>0&&(!S.grade||(S.step>1&&!target())))S.step=S.grade?1:0;app.innerHTML=road(S.step)+STEPS[S.step]()}
+function go(d){S.step=Math.max(0,Math.min(STEPS.length-1,S.step+d));save();render();if(S.step===3||S.step===5)push();window.scrollTo({top:0,behavior:"smooth"})}
+app.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b||b.disabled)return;const a=b.dataset.act,v=b.dataset.v;
+ if(a==="next")return go(1);if(a==="back")return go(-1);
+ if(a==="grade")S.grade=+v;else if(a==="route"){S.route=v;S.major=Object.keys(ROUTES[v].m)[0]}else if(a==="major")S.major=v;else if(a==="far")S.far=v==="1";
+ else if(a==="ef")S.ef=v;else if(a==="sh"){const[k,x]=v.split(":");S.sh={...S.sh,[k]:x}}else if(a==="income")S.income=v;else if(a==="loan")S.loan=v;
+ else if(a==="open")S.open=v;else if(a==="close")S.open=null;else if(a==="choose"){S.choice=v;S.cfg={...S.cfg,[v]:cfgOf(v)};toast("Đã chọn: "+W(v).t)}
+ else if(a==="fit"){const c=cfgOf(v);S.cfg={...S.cfg,[v]:{...c,m:rnd(need(c.r))}}}
+ else if(a==="day"){S.day=v;if(v==="khac")S.sess=""}else if(a==="sess")S.sess=v;else if(a==="mode")S.mode=v;
+ else if(a==="ask"){if(!S.q.trim())return toast("Ba mẹ nhập câu hỏi trước nhé");S.asked=true;save();push();toast(S.consent?"Đã gửi câu hỏi lên Panel":"Đã lưu câu hỏi trên máy này")}
+ else if(a==="email"){if(!okEmail(S.email))return toast("Email chưa đúng, ba mẹ kiểm tra lại nhé");if(!okPhone(S.phone))return toast("Số điện thoại chưa đúng, ba mẹ kiểm tra lại nhé");if(!S.consent){toast("Ba mẹ cần đồng ý chia sẻ ở bước đầu để tư vấn viên gửi email");return}S.emailReq=true;save();if(GAS){push().then(()=>emailPdf(b));return}push();toast("Đã ghi nhận email")}
+ else if(a==="pdf"){makePdf(b);return}
+ else if(a==="book"){S.booked=true;save();push();toast(S.consent?"Đã đặt lịch, tư vấn viên sẽ gọi xác nhận":"Đã lưu lịch trên máy này")}
+ else if(a==="tip"){S.tip=S.tip===b.dataset.k?null:b.dataset.k;render();return}
+ else if(a==="g2"||a==="g3"){const k=b.dataset.k;if(a==="g2"&&!(S.g2||{})[k]&&g2Sel().length>=3){toast("Chọn tối đa 3 mục tiêu khác");return}S[a]=Object.assign({},S[a]);S[a][k]=!S[a][k];save();render();return}
+ else if(a==="done"){S.done=Object.assign({},S.done);const k=b.dataset.i;S.done[k]=!S.done[k];save();render();return}
+ else if(a==="copy"){navigator.clipboard?.writeText(b.dataset.sum).then(()=>toast("Đã sao chép"),()=>toast("Chưa sao chép được, ba mẹ chụp màn hình nhé"));return}
+ else if(a==="reset"){S=Object.assign({},def);save();render();return}
+ save();const y=window.scrollY;render();window.scrollTo(0,y);if(a==="open")document.getElementById("way-"+v)?.scrollIntoView({behavior:"smooth",block:"start"})});
+app.addEventListener("input",e=>{const t=e.target,k=t.dataset.in;
+ if(k&&k.startsWith("amt:")){S.amt=Object.assign({},S.amt,{[k.slice(4)]:t.value.replace(/[^\d.,]/g,"").slice(0,12)});save();return}
+ if(t.dataset.try==="bh"){const c={...cfgOf("bh")};if(t.dataset.f==="inc"){const r0=c.m/c.inc;c.inc=+t.value;c.m=Math.max(.5,Math.round(c.inc*r0*2)/2);const mx=Math.max(5,Math.ceil(c.inc*.2*2)/2),bm=document.getElementById("bhm");if(bm){bm.max=mx;bm.value=Math.min(c.m,mx)}document.getElementById("iv-bh").textContent=fmt(c.inc)}else c.m=+t.value;S.cfg={...S.cfg,bh:c};save();document.getElementById("mv-bh").textContent=fmt(c.m);document.getElementById("res-bh").innerHTML=bhRes();const bx=document.getElementById("bhbox");if(bx)bx.outerHTML=bhBox();return}
+ if(t.dataset.try){const w=W(t.dataset.try),c={...cfgOf(w.k)};if(t.dataset.f==="m")c.m=+t.value;else c.r=+t.value/1000;S.cfg={...S.cfg,[w.k]:c};save();
+  const mv=document.getElementById("mv-"+w.k);if(mv)mv.textContent=fmt(c.m);const rv=document.getElementById("rv-"+w.k);if(rv)rv.textContent=pctStr(c.r)+"/năm";
+  const rs=document.getElementById("res-"+w.k);if(rs)rs.innerHTML=tryRes(w);return}
+ if(!k)return;if(k==="consent")S.consent=t.checked;
+ else if(k==="saved"){S.saved=SAVED[+t.value];const el=document.getElementById("savedTxt");if(el)el.textContent=S.saved?fmt(S.saved):"Chưa có";const tb=document.getElementById("towerBox");if(tb)tb.innerHTML=tower()}
+ else S[k]=t.value;save();if(k==="other"){const bb=document.getElementById("bookBtn");if(bb)bb.disabled=!(slotStr()&&S.mode)}});
+
+function resetAll(){S=Object.assign({},JSON.parse(JSON.stringify(def)));save();render();window.scrollTo({top:0,behavior:"smooth"});toast("Đã làm lại từ đầu")}
+function askReset(){if(S.step===0&&!S.child&&!S.grade)return;let m=document.getElementById("rsm");if(m)return;m=document.createElement("div");m.id="rsm";m.className="rsm";
+ m.innerHTML='<div class="rsb" role="dialog" aria-modal="true" aria-labelledby="rst"><b id="rst">Làm lại từ đầu?</b><p>Các câu trả lời và kế hoạch đang làm trên máy này sẽ được xoá để bắt đầu cho một gia đình mới.</p><div class="nav-btns"><button class="btn ghost" id="rsNo">Giữ lại</button><button class="btn" id="rsYes">Làm lại</button></div></div>';
+ document.body.appendChild(m);const close=()=>m.remove();m.addEventListener("click",e=>{if(e.target===m||e.target.id==="rsNo")close();else if(e.target.id==="rsYes"){close();resetAll()}});document.getElementById("rsYes").focus()}
+document.getElementById("brandHome")?.addEventListener("click",askReset);
+document.getElementById("brandHome")?.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();askReset()}});
+render();
+}
 </script>
 </body>
 </html>
