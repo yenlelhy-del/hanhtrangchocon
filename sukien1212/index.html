@@ -74,6 +74,30 @@ input:focus,textarea:focus{outline:none;border-color:var(--o);box-shadow:0 0 0 4
 .sp ul{margin:6px 0 0;padding:0;list-style:none}.sp li{position:relative;padding-left:16px;font-size:14px;line-height:1.5;color:var(--mute);margin-top:6px}.sp li:before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--ac)}
 .sp.tbu li{font-style:italic}
 @media(max-width:520px){.sp{gap:14px;padding:16px}.sp img{width:60px;height:60px}}
+.hz{position: relative; display: grid; place-items: center; margin: 4px 0px 0px; min-height: 250px;}
+.hz > svg{width: min(210px, 56vw); height: auto;}
+.hz .float{position: absolute; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 8px 12px; box-shadow: var(--sh); font-size: 12.5px; color: var(--mute); text-align: center; animation: 5s ease-in-out 0s infinite normal none running bob;}
+.hz .float b{display: block; font: 700 20px / 1.1 "Space Grotesk", sans-serif; color: var(--o);}
+.hz .float .ic{width: 30px; height: 30px; display: block; margin: 0px auto 2px;}
+.hz .f1{left: 0px; top: 30px;}
+.hz .f2{right: 0px; top: 12px; animation-delay: -1.6s;}
+.hz .f3{right: 4px; bottom: 20px; animation-delay: -3.2s;}
+.hz .ic{width: 48px; height: 48px; flex: 0 0 auto; overflow: visible;}
+.hz .ic .bl{fill: var(--blob,var(--ac2)); transform-origin: center center; transform-box: fill-box;}
+.hz .ic .ln{fill: none; stroke: var(--g); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: 0.9s cubic-bezier(0.6, 0.1, 0.3, 1) 0s 1 normal forwards running draw;}
+.hz .ic .ln.ac{stroke: var(--ac);}
+.hz .ic .fl{fill: var(--ac); stroke: none;}
+.hz .ic .ln:nth-of-type(2){animation-delay: 0.12s;}
+.hz .ic .ln:nth-of-type(3){animation-delay: 0.24s;}
+.hz > svg{animation: 4s ease-in-out 0s infinite normal none running bob;}
+.hz .spark{fill: var(--ac); animation: 2.4s ease-in-out 0s infinite normal none running twinkle; transform-origin: center center; transform-box: fill-box;}
+@media(max-width: 600px){.hz .float{font-size: 11.5px; padding: 6px 10px;}}
+@media(max-width: 600px){.hz .float b{font-size: 17px;}}
+@media(prefers-reduced-motion: reduce){.hz .ic .ln{stroke-dashoffset: 0;}}
+@keyframes draw {    100% { stroke-dashoffset: 0; } }
+@keyframes bob {    0%, 100% { transform: translateY(0px); }   50% { transform: translateY(-7px); } }
+@keyframes twinkle {    0%, 100% { opacity: 0.2; transform: scale(0.7); }   50% { opacity: 1; transform: scale(1); } }
+.hz{margin:0 auto 4px;max-width:380px;min-height:230px}.hz > svg{width:min(190px,50vw)}
 .foot{text-align:center;font-size:12.5px;color:var(--mute);margin-top:30px}
 </style>
 </head>
@@ -91,6 +115,18 @@ input:focus,textarea:focus{outline:none;border-color:var(--o);box-shadow:0 0 0 4
 </header>
 <main id="main">
 <section class="hero">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></svg><div class="hz"><svg viewBox="0 0 160 170" role="img" aria-label="Hành trang vào đại học"><path class="spark" style="animation-delay:0s" d="M18 23l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="var(--a)"></path><path class="spark" style="animation-delay:0.8s" d="M140 17l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="var(--a)"></path><path class="spark" style="animation-delay:1.6s" d="M150 89l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="var(--a)"></path><path class="spark" style="animation-delay:1.2s" d="M10 97l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="var(--a)"></path><g filter="url(#rough)">
+<ellipse cx="80" cy="160" rx="56" ry="7" fill="var(--line)"></ellipse>
+<defs><linearGradient id="bgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2bbd80"></stop><stop offset="1" stop-color="#1a5440"></stop></linearGradient></defs>
+<path d="M58 40v-12a22 22 0 0 1 44 0v12" fill="none" stroke="#13784f" stroke-width="8" stroke-linecap="round"></path>
+<rect x="28" y="38" width="104" height="118" rx="28" fill="url(#bgG)"></rect>
+<rect x="34" y="44" width="34" height="100" rx="18" fill="#fff" opacity=".12"></rect>
+<clipPath id="pk"><rect x="44" y="92" width="72" height="50" rx="14"></rect></clipPath>
+<rect x="44" y="92" width="72" height="50" rx="14" fill="var(--bg)" opacity=".9"></rect>
+<rect x="44" y="126" width="72" height="16" fill="#f08a3e" clip-path="url(#pk)"></rect>
+<rect x="44" y="92" width="72" height="50" rx="14" fill="none" stroke="var(--bg)" stroke-width="3"></rect>
+<rect x="70" y="84" width="20" height="14" rx="5" fill="#f08a3e" stroke="var(--bg)" stroke-width="3"></rect>
+<circle cx="56" cy="62" r="5" fill="#f08a3e"></circle><path d="M40 70c10 4 22 4 30 0" fill="none" stroke="var(--bg)" stroke-width="2.5" stroke-linecap="round" opacity=".5"></path></g></svg><div class="float f1"><svg class="ic " viewBox="0 0 64 64" aria-hidden="true"><path class="bl" d="M12 36c-2-14 10-24 24-22s18 12 16 24-12 18-24 16S14 48 12 36z" transform="translate(4 2)"></path><g filter="url(#rough)"><path class="ln" pathLength="1" d="M11 16h42v37H11z"></path><path class="ln" pathLength="1" d="M11 26h42M22 10v10M42 10v10"></path><path class="ln ac" pathLength="1" d="M23 39l6 6 13-12"></path></g></svg><b>12.12</b>Thứ Bảy</div><div class="float f2"><b>50</b>gia đình</div><div class="float f3"><svg class="ic " viewBox="0 0 64 64" aria-hidden="true"><path class="bl" d="M12 36c-2-14 10-24 24-22s18 12 16 24-12 18-24 16S14 48 12 36z" transform="translate(4 2)"></path><g filter="url(#rough)"><path class="ln" pathLength="1" d="M9 15c0-4 3-6 6-6h34c3 0 6 2 6 6v21c0 4-3 6-6 6H29L18 52V42h-3c-3 0-6-2-6-6z"></path><path class="ln ac" pathLength="1" d="M28 20c0-3 2-5 5-5s5 2 5 5-5 4-5 8"></path><circle class="fl" cx="33" cy="34" r="2"></circle></g></svg>Hỏi chuyên gia</div></div>
   <span class="eyebrow">Thứ Bảy · 12.12.2026</span>
   <h1>Đếm Ngược<br>Đến <em style="white-space:nowrap">Giảng Đường</em></h1>
   <p class="sub">Cùng chuyên gia giáo dục và chuyên gia tài chính cá nhân thảo luận lộ trình vào đại học cho con, từ cẩm nang đồng hành đến kế hoạch tài chính.</p>
