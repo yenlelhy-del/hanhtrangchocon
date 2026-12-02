@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đăng ký hội thảo 12/12 – Đếm Ngược Đến Giảng Đường | FinPeace</title>
+<meta name="description" content="Hội thảo miễn phí cho ba mẹ có con lớp 6–12, chiều Thứ Bảy 12/12/2026. Ra về với kế hoạch tài chính cho con.">
+<meta name="theme-color" content="#1fa971">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Đếm Ngược Đến Giảng Đường – Hội thảo 12/12 cho ba mẹ có con lớp 6–12">
+<meta property="og:description" content="Biết con cần chuẩn bị bao nhiêu cho đại học và ra về với kế hoạch của riêng nhà mình. Miễn phí, 20 gia đình.">
+<meta property="og:url" content="https://finpeace.cloud/sukien1212/">
+<link rel="icon" type="image/png" sizes="32x32" href="../hanhtrangchocon/favicon-32.png">
+<link rel="apple-touch-icon" href="../hanhtrangchocon/apple-touch-icon.png">
+<style>
+  html,body{margin:0;height:100%;background:#f4fbf6}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+  .wait{position:fixed;inset:0;z-index:2;background:#f4fbf6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d2b24;text-align:center;padding:24px}
+  .wait b{font-size:20px;color:#1fa971}
+  .wait a{color:#1fa971;font-weight:600}
+  .dot{width:34px;height:34px;border-radius:50%;border:3px solid #dcebe2;border-top-color:#1fa971;animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wait" id="wait">
+  <div class="dot"></div>
+  <b>Đếm Ngược Đến Giảng Đường</b>
+  <span style="font-size:12px;color:#5d6b62">cùng FinPeace</span>
+  <span>Đang mở trang đăng ký…</span>
+  <span style="font-size:13px;color:#5d6b62">Chờ lâu quá? <a id="direct" href="#">Mở trực tiếp tại đây</a></span>
+</div>
+<iframe id="app" title="Đăng ký hội thảo 12/12" allow="clipboard-write; fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<script>
+  // Trang đăng ký hội thảo: cùng web app Apps Script, tham số p=dangky; ?ref=Tên để ghi người giới thiệu
+  var APP = "https://script.google.com/macros/s/AKfycbw_b_c8JkRl7hDA-RGYmXHwtmknx8XZBYpLxpm-o7t0FJQ4H5Z2odtbgqLaUW-PZqpVAA/exec";
+  var q = new URLSearchParams(location.search), ref = q.get("ref");
+  APP += "?p=dangky" + (ref ? "&ref=" + encodeURIComponent(ref.slice(0, 60)) : "");
+  var f = document.getElementById("app"), w = document.getElementById("wait");
+  document.getElementById("direct").href = APP;
+  f.addEventListener("load", function () { w.style.display = "none"; });
+  f.src = APP;
+</script>
+</body>
+</html>
