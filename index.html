@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hành Trang Của Con – Đếm Ngược Đến Giảng Đường | FinPeace</title>
-<meta name="description" content="Ba mẹ trả lời vài câu, app tính ngay con cần chuẩn bị bao nhiêu cho đại học và gợi ý cách đi phù hợp với nhà mình.">
+<meta name="description" content="Ba mẹ trả lời 10 câu hỏi, chuyên gia tính ngay con cần chuẩn bị những gì và gợi ý kế hoạch phù hợp với gia đình.">
 <meta name="theme-color" content="#1fa971">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hành Trang Của Con – xếp hành trang vào đại học trong 5 phút">
@@ -457,7 +457,7 @@ const chip=(on,act,val,txt)=>`<button class="chip" aria-pressed="${on}" data-act
 const STEPS=[
 ()=>`<div class="hero">${bag(.35)}<div class="float f1">${icon("cal")}<b>5 phút</b>trả lời</div><div class="float f2"><b>4</b>cách chuẩn bị</div><div class="float f3">${icon("chat")}Hỏi chuyên gia</div></div>
 <div class="head"><span class="eyebrow">Hành trang vào đại học</span><h1>Xếp hành trang cho con <em>trong 5 phút</em></h1>
-<p>Ba mẹ trả lời vài câu, app tính ngay con cần chuẩn bị bao nhiêu và gợi ý cách đi phù hợp với nhà mình.</p></div>
+<p>Ba mẹ trả lời 10 câu hỏi, chuyên gia tính ngay con cần chuẩn bị những gì và gợi ý kế hoạch phù hợp với gia đình.</p></div>
 <label class="f" for="child">Ba mẹ gọi con là gì?</label><input id="child" type="text" maxlength="40" placeholder="Ví dụ: An" value="${esc(S.child)}" data-in="child">
 <label class="f">Năm học này con học lớp mấy?</label><div class="chips">${[6,7,8,9,10,11,12].map(g=>chip(S.grade===g,"grade",g,"Lớp "+g)).join("")}</div>
 <label class="f" for="parent">Tên ba hoặc mẹ (không bắt buộc)</label><input id="parent" type="text" maxlength="60" placeholder="Ví dụ: chị Lan" value="${esc(S.parent)}" data-in="parent">
