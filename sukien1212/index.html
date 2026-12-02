@@ -132,7 +132,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--o);box-shadow:0 0 0 4
   <h1>Đếm Ngược<br>Đến <em style="white-space:nowrap">Giảng Đường</em></h1>
   <p class="sub">Cùng chuyên gia giáo dục và chuyên gia tài chính cá nhân thảo luận lộ trình vào đại học cho con, từ cẩm nang đồng hành đến kế hoạch tài chính.</p>
   <div class="facts">
-    <div class="fact"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div><b id="fDate">Thứ Bảy 12/12/2026</b><span id="fTime">14:00 – 16:10</span></div>
+    <div class="fact"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div><b id="fDate">Thứ Bảy 12/12/2026</b><span id="fTime">14:00 – 16:30</span></div>
     <div class="fact"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><b id="fVenue">Địa điểm</b><span id="fVenue2">Gửi kèm email xác nhận</span></div>
     <div class="fact"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c.6-3.4 3-5 6-5s5.4 1.6 6 5M15 15.5c2.6-.3 4.8 1 5.5 4"/></svg></div><b id="fCap">50 gia đình</b><span>Miễn phí tham dự</span></div>
   </div>
@@ -213,10 +213,10 @@ var ref=(new URLSearchParams(location.search)).get("ref");function setRef(r){if(
 function clr(){document.getElementById("err").textContent=""}
 document.getElementById("f").addEventListener("input",clr);
 var okPhone=function(p){return/^(\+?84|0)\d{9,10}$/.test((p||"").replace(/[\s.\-()]/g,""))},okEmail=function(e){return/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((e||"").trim())};
-var EV={date:"Thứ Bảy 12/12/2026",time:"14:00 – 16:10",venue:"",cap:50};
+var EV={date:"Thứ Bảy 12/12/2026",time:"14:00 – 16:30",venue:"",cap:50};
 function showSeats(n,cap){var el=document.getElementById("seats"),t=document.getElementById("seatsTxt");if(n==null)return;el.hidden=false;t.textContent=n>0?("Còn "+n+"/"+cap+" chỗ"):"Đã đủ chỗ · nhận đăng ký danh sách chờ";document.getElementById("submit").textContent=n>0?"Đăng ký giữ chỗ":"Đăng ký danh sách chờ"}
 gas("eventInfo").then(function(r){if(!r)return;EV=Object.assign(EV,r);if(r.venue){document.getElementById("fVenue").textContent=r.venue;document.getElementById("fVenue2").textContent=r.venueNote||"Bản đồ gửi kèm email xác nhận"}if(r.cap)document.getElementById("fCap").textContent=r.cap+" gia đình";showSeats(r.left,r.cap)}).catch(function(){});
-function cal(){var t="Hội thảo Đếm Ngược Đến Giảng Đường",d="Hội thảo cho ba mẹ có con lớp 6–12 · FinPeace";return"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(t)+"&dates=20261212T070000Z/20261212T091000Z&details="+encodeURIComponent(d)+"&location="+encodeURIComponent(EV.venue||"")}
+function cal(){var t="Hội thảo Đếm Ngược Đến Giảng Đường",d="Hội thảo cho ba mẹ có con lớp 6–12 · FinPeace";return"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(t)+"&dates=20261212T070000Z/20261212T093000Z&details="+encodeURIComponent(d)+"&location="+encodeURIComponent(EV.venue||"")}
 document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();var g=function(id){return document.getElementById(id).value.trim()},err=document.getElementById("err");
  var d={name:g("name"),phone:g("phone"),email:g("email"),grades:Object.keys(sel.grades).filter(function(k){return sel.grades[k]}).join(", "),kids:Object.keys(sel.kids)[0]||"0",topics:Object.keys(sel.topics).filter(function(k){return sel.topics[k]}).join(", "),q:g("q"),ref:g("ref"),consent:document.getElementById("consent").checked,src:ref?"Link giới thiệu":"Trang đăng ký"};
  if(d.name.length<2)return err.textContent="Ba mẹ điền họ tên giúp nhé";
