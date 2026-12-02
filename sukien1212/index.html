@@ -92,7 +92,7 @@ h1{font-size:clamp(40px,6vw,64px);line-height:1.06;margin:18px 0 16px;letter-spa
 /* sections */
 section{padding:88px 0}
 #visao{position:relative}
-.roadw{margin-top:28px}.road{width:100%;max-width:480px;height:auto;display:block;overflow:visible}.road .rd{animation:roadmove 2.4s linear infinite}@keyframes roadmove{to{stroke-dashoffset:-26}}@media(max-width:960px){.roadw{max-width:380px;margin:24px auto 0}}@media (prefers-reduced-motion:reduce){.road .rd{animation:none}}
+.roadw{margin-top:28px}.road{width:100%;max-width:440px;height:auto;display:block;overflow:visible}.road .rd{animation:roadmove 2.4s linear infinite}@keyframes roadmove{to{stroke-dashoffset:-20}}.road .pl{animation:plfly 5s ease-in-out infinite}@keyframes plfly{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,-6px)}}@media(max-width:960px){.roadw{max-width:380px;margin:24px auto 0}}@media (prefers-reduced-motion:reduce){.road .rd,.road .pl{animation:none}}
 
 .why{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}.why-l{position:sticky;top:110px}
 .why-l h2,.why-l .eyl{text-align:left}.why-l .sub{text-align:left;margin:0 0 22px}
@@ -210,36 +210,25 @@ footer{background:#13784f;color:#e3f6ec;padding:40px 0;font-size:14.5px}footer .
   <p class="sub">Mỗi năm, cánh cửa vào đại học lại đổi khác một chút. Những nỗi lo của ba mẹ đều có lý do.</p>
   <blockquote class="wish">Điều ba mẹ mong thật giản dị: con vào được ngôi trường con thích, học ngành con giỏi, và nhà mình chuẩn bị đủ, không chông chênh.</blockquote>
   <a class="btn" href="#dangky">Giữ chỗ để được chia sẻ</a>
-  <div class="roadw" aria-hidden="false"><svg class="road" viewBox="0 0 480 420" role="img" aria-label="Con đường từ lớp 6 tới giảng đường đại học">
+  <div class="roadw" aria-hidden="false"><svg class="road" viewBox="0 0 440 280" role="img" aria-label="Máy bay giấy bay xa, ước mơ của con">
 <defs>
-<filter id="wc" x="-40%" y="-40%" width="180%" height="180%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="12"/><feGaussianBlur stdDeviation="10"/></filter>
-<filter id="wc2" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/><feGaussianBlur stdDeviation="3"/></filter>
-<filter id="rgh"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="0.8"/></filter>
-<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd66b" stop-opacity=".95"/><stop offset=".6" stop-color="#ffe7a6" stop-opacity=".6"/><stop offset="1" stop-color="#fff6d6" stop-opacity="0"/></radialGradient>
+<radialGradient id="pSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7b0"/><stop offset=".7" stop-color="#fff1d4" stop-opacity=".7"/><stop offset="1" stop-color="#fff6e6" stop-opacity="0"/></radialGradient>
+<linearGradient id="pW1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cdeedb"/></linearGradient>
+<linearGradient id="pW2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9d6"/><stop offset="1" stop-color="#ffd3b0"/></linearGradient>
 </defs>
-<g filter="url(#wc)" opacity=".55">
-<ellipse cx="110" cy="360" rx="120" ry="60" fill="#cdeedc"/>
-<ellipse cx="330" cy="300" rx="110" ry="55" fill="#ffe3cc"/>
-<ellipse cx="170" cy="190" rx="100" ry="48" fill="#d9f5e6"/>
-<ellipse cx="380" cy="110" rx="90" ry="50" fill="#fff0e2"/>
+<circle cx="360" cy="70" r="70" fill="url(#pSun)"/>
+<g fill="#ffffff" opacity=".95">
+<path d="M40 214a16 16 0 0 1 16-16a22 22 0 0 1 40-8a16 16 0 0 1 22 14a12 12 0 0 1 0 24H52a12 12 0 0 1-12-14z"/>
+<path d="M326 206a12 12 0 0 1 12-12a17 17 0 0 1 31-6a12 12 0 0 1 17 11a9 9 0 0 1 0 18h-50a9 9 0 0 1-10-11z"/>
+<path d="M190 70a9 9 0 0 1 9-9a13 13 0 0 1 24-4a9 9 0 0 1 13 8a7 7 0 0 1 0 14h-38a7 7 0 0 1-8-9z" opacity=".8"/>
 </g>
-<circle cx="404" cy="58" r="58" fill="url(#sun)"/>
-<g fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path d="M40 390 C 170 372, 340 352, 318 286 S 120 226, 186 168 S 372 132, 404 66" stroke="#fbdcc2" stroke-width="30" opacity=".45" filter="url(#wc2)"/>
-<path d="M40 390 C 170 372, 340 352, 318 286 S 120 226, 186 168 S 372 132, 404 66" stroke="#fffaf4" stroke-width="20" opacity=".85" filter="url(#wc2)"/>
-<path class="rd" d="M40 390 C 170 372, 340 352, 318 286 S 120 226, 186 168 S 372 132, 404 66" stroke="#f3b27a" stroke-width="1.6" stroke-dasharray="2 9" opacity=".8" filter="url(#rgh)"/>
-</g>
-<g filter="url(#rgh)" fill="none" stroke="#bfe3cf" stroke-width="1.5" stroke-linecap="round">
-<path d="M30 300c6-14 14-14 20 0M44 300c4-10 10-10 14 0"/><path d="M440 220c6-14 14-14 20 0"/><path d="M60 140c5-12 12-12 17 0"/>
-</g>
-<g fill="#ffe08f" opacity=".8"><path d="M250 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M90 230l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#bfe8d2"/><path d="M450 300l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
-<g font-family="Inter,sans-serif" font-size="14" font-weight="600">
-<g class="ms"><circle cx="86" cy="384" r="7" fill="#fff" stroke="#7fcfa6" stroke-width="2"/><text x="86" y="364" text-anchor="middle" fill="#3f8f69">Lớp 6</text></g>
-<g class="ms"><circle cx="308" cy="323" r="7" fill="#fff" stroke="#7fcfa6" stroke-width="2"/><text x="342" y="345" text-anchor="middle" fill="#3f8f69">Lớp 9</text></g>
-<g class="ms"><circle cx="175" cy="181" r="7" fill="#fff" stroke="#7fcfa6" stroke-width="2"/><text x="132" y="186" text-anchor="middle" fill="#3f8f69">Lớp 12</text></g>
-</g>
-<g transform="translate(404 66)" filter="url(#rgh)"><circle r="7" fill="#fff" stroke="#f3b27a" stroke-width="2"/><g transform="translate(0 -44)"><path d="M-24 -6L0 -20 24 -6z" fill="#7fcfa6"/><rect x="-24" y="-6" width="48" height="4" rx="1.5" fill="#4fae82"/><rect x="-19" y="-1" width="5" height="16" rx="1.5" fill="#7fcfa6"/><rect x="-8" y="-1" width="5" height="16" rx="1.5" fill="#7fcfa6"/><rect x="3" y="-1" width="5" height="16" rx="1.5" fill="#7fcfa6"/><rect x="14" y="-1" width="5" height="16" rx="1.5" fill="#7fcfa6"/><rect x="-26" y="15" width="52" height="4" rx="1.5" fill="#4fae82"/><circle cy="-11" r="2.2" fill="#f3b27a"/></g></g>
-<text x="374" y="54" text-anchor="end" font-family="Space Grotesk,sans-serif" font-size="17" font-weight="600" fill="#e8945a">Giảng đường</text>
+<path class="rd" d="M24 262 C 80 256, 110 226, 140 214 C 176 200, 196 226, 176 236 C 156 246, 146 214, 178 196 C 214 176, 262 156, 290 146" fill="none" stroke="#f3b27a" stroke-width="1.6" stroke-dasharray="2 8" stroke-linecap="round" opacity=".85"/>
+<g class="pl"><g transform="translate(356 104) rotate(-14)">
+<path d="M0 0 L-96 -34 L-40 4 Z" fill="url(#pW1)" stroke="#8ccfae" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M0 0 L-40 4 L-66 34 Z" fill="url(#pW2)" stroke="#f0b088" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M-40 4 L-50 22 L-22 6 Z" fill="#ffc59a" stroke="#f0b088" stroke-width="1.1" stroke-linejoin="round"/>
+</g></g>
+<g fill="#ffd98a"><path d="M250 46l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M120 110l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#bfe3cf"/><path d="M410 160l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
 </svg></div>
  </div>
  <ul class="pain"><li><span class="pi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/></svg></span><div><h3>Lớp 10 năm 2027: cánh cửa hẹp nhất từ trước tới nay</h3><p>Hà Nội dự kiến gần 190.000 học sinh tốt nghiệp THCS năm 2027, tăng khoảng 40.000 em. Năm nay chỉ khoảng 55% học sinh lớp 9 vào được trường công lập.</p><span class="src">Nguồn: Tiền Phong, Báo Văn hoá</span></div></li><li><span class="pi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h10v6H4z"/><path d="M18 14v6M15 17h6"/></svg></span><div><h3>Luật chơi tuyển sinh đại học vừa đổi</h3><p>Quy chế tuyển sinh 2027 tinh giản phương thức xét tuyển và giảm mạnh điểm cộng. Con chuẩn bị theo cách của anh chị khoá trước có thể lỡ nhịp.</p><span class="src">Nguồn: Tiền Phong, Bộ GD&amp;ĐT</span></div></li><li><span class="pi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M17 7.5C17 5.6 14.8 4.5 12 4.5S7 5.6 7 7.5 9.2 10.5 12 11s5 1.6 5 3.5-2.2 3-5 3-5-1.1-5-3"/></svg></span><div><h3>Học phí tăng đều đặn mỗi năm</h3><p>Năm học 2026–2027 phần lớn trường đại học tăng học phí khoảng 10%; ngành Y có nơi đã chạm 75–90 triệu đồng một năm.</p><span class="src">Nguồn: Báo Văn hoá, Tuổi Trẻ</span></div></li><li><span class="pi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l20-8-6 12-3-5z"/><path d="M13 15l3-7"/></svg></span><div><h3>Du học đắt hơn, visa khó hơn</h3><p>Tổng chi phí một năm ở 16 đại học Mỹ đã vượt 100.000 USD. Anh rút visa ở lại sau tốt nghiệp còn 18 tháng từ 2027; Úc siết chuẩn tiếng Anh.</p><span class="src">Nguồn: Tuổi Trẻ, Báo Văn hoá</span></div></li><li><span class="pi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 16h5"/></svg></span><div><h3>Chọn ngành giữa làn sóng AI</h3><p>Khoảng 22% việc làm tại Việt Nam có thể chịu tác động từ AI. Ngành nào con học xong vẫn còn chỗ đứng?</p><span class="src">Nguồn: ILO, qua SGGP</span></div></li></ul>
